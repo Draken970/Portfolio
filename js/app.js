@@ -1758,11 +1758,10 @@ if (result.matchedCount === 0) {
       if (!el) return;
 
       const roles = [
-        'Full-Stack Developer',
         'Next.js 15 & TypeScript Apps',
-        'Real-Time Node.js & Socket Systems',
+        'Real-Time Redis & Socket.io Systems',
         'YOLOv8 Edge Computer Vision',
-        'High-Concurrency Redis Engines'
+        'Distributed Backend Platforms'
       ];
 
       let roleIdx = 0;
