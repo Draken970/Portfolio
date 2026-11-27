@@ -206,13 +206,15 @@ function init3DStarfield() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let width = 0;
+  let height = 0;
+  let animId = null;
+  const isMobile = () => window.innerWidth <= 768;
 
-  window.addEventListener('resize', () => {
+  function updateDimensions() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-  });
+  }
 
   const stars = [];
   const numStars = 650;
@@ -220,6 +222,7 @@ function init3DStarfield() {
   let mouseY = 0;
 
   window.addEventListener('mousemove', (e) => {
+    if (isMobile()) return;
     mouseX = (e.clientX - width / 2) * 0.0004;
     mouseY = (e.clientY - height / 2) * 0.0004;
   });
@@ -235,6 +238,16 @@ function init3DStarfield() {
   }
 
   function renderStars() {
+    // If resized to mobile, stop animation loop to improve performance and battery
+    if (isMobile()) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      ctx.clearRect(0, 0, width, height);
+      return;
+    }
+
     ctx.clearRect(0, 0, width, height);
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -282,10 +295,26 @@ function init3DStarfield() {
       }
     }
 
-    requestAnimationFrame(renderStars);
+    animId = requestAnimationFrame(renderStars);
   }
 
-  renderStars();
+  function handleResize() {
+    updateDimensions();
+    if (isMobile()) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      ctx.clearRect(0, 0, width, height);
+    } else {
+      if (!animId) {
+        animId = requestAnimationFrame(renderStars);
+      }
+    }
+  }
+
+  window.addEventListener('resize', handleResize);
+  handleResize();
 }
 
 /* --------------------------------------------------------------------------
@@ -296,14 +325,35 @@ function initHero3DCanvas() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = canvas.parentElement.offsetWidth);
-  let height = (canvas.height = canvas.parentElement.offsetHeight);
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let animId = null;
+  let isVisible = true;
 
-  window.addEventListener('resize', () => {
+  function updateDimensions() {
     if (!canvas.parentElement) return;
-    width = canvas.width = canvas.parentElement.offsetWidth;
-    height = canvas.height = canvas.parentElement.offsetHeight;
-  });
+    const isSmallMobile = window.innerWidth <= 640;
+    if (isSmallMobile) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      return;
+    }
+    const isMobile = window.innerWidth <= 768;
+    // Lower DPR on mobile/tablet to 1.0; clamp desktop to 1.5
+    dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    width = canvas.parentElement.offsetWidth;
+    height = canvas.parentElement.offsetHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+  }
+
+  updateDimensions();
+  window.addEventListener('resize', updateDimensions);
 
   // 3D Icosahedron Vertices
   const phi = (1 + Math.sqrt(5)) / 2;
@@ -406,6 +456,13 @@ function initHero3DCanvas() {
   }, { passive: true });
 
   function renderHero3D() {
+    if (!isVisible) {
+      animId = null;
+      return;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
     targetRotY += 0.006;
@@ -525,10 +582,24 @@ function initHero3DCanvas() {
     ctx.arc(cx, cy, radius * 0.8, 0, Math.PI * 2);
     ctx.fill();
 
-    requestAnimationFrame(renderHero3D);
+    ctx.restore();
+    animId = requestAnimationFrame(renderHero3D);
   }
 
-  renderHero3D();
+  // IntersectionObserver to pause rendering when not in viewport (saves mobile battery & GPU)
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !animId) {
+          animId = requestAnimationFrame(renderHero3D);
+        }
+      });
+    }, { threshold: 0.05 });
+    observer.observe(canvas);
+  } else {
+    animId = requestAnimationFrame(renderHero3D);
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -539,14 +610,33 @@ function initContactEarth3D() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = canvas.parentElement.offsetWidth);
-  let height = (canvas.height = canvas.parentElement.offsetHeight);
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let animId = null;
+  let isVisible = true;
 
-  window.addEventListener('resize', () => {
+  function updateDimensions() {
     if (!canvas.parentElement) return;
-    width = canvas.width = canvas.parentElement.offsetWidth;
-    height = canvas.height = canvas.parentElement.offsetHeight;
-  });
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+      return;
+    }
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = canvas.parentElement.offsetWidth;
+    height = canvas.parentElement.offsetHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+  }
+
+  updateDimensions();
+  window.addEventListener('resize', updateDimensions);
 
   let rotY = 0;
   let rotX = 0.25;
@@ -596,6 +686,13 @@ function initContactEarth3D() {
   }, { passive: true });
 
   function renderEarth() {
+    if (!isVisible || window.innerWidth <= 768) {
+      animId = null;
+      return;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
     if (!isDragging) {
       rotY += 0.007;
@@ -689,10 +786,24 @@ function initContactEarth3D() {
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    requestAnimationFrame(renderEarth);
+    ctx.restore();
+    animId = requestAnimationFrame(renderEarth);
   }
 
-  renderEarth();
+  // IntersectionObserver to pause rendering when not in viewport (saves mobile battery & GPU)
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && !animId) {
+          animId = requestAnimationFrame(renderEarth);
+        }
+      });
+    }, { threshold: 0.05 });
+    observer.observe(canvas);
+  } else {
+    animId = requestAnimationFrame(renderEarth);
+  }
 }
 
     /* --------------------------------------------------------------------------
@@ -1010,7 +1121,7 @@ Available commands:
           case 'about':
             printLine(`
 <span style="color:#915eff; font-weight:700">Sarvesh Wadkar</span>
-AI Full-Stack Systems Engineer · Recent Graduate (Class of 2026) from SFIT Mumbai.
+Full-Stack Developer (Next.js, Node, AI) · Recent Graduate (Class of 2026) from SFIT Mumbai.
 Currently an on-site Full Stack Developer Intern at AutoWhat building Next.js 15 enterprise ERPs (Aahar) and Python/FastAPI computer vision workers processing live RTSP streams with YOLOv8 & ByteTrack.
         `);
             break;
@@ -1268,7 +1379,8 @@ Currently an on-site Full Stack Developer Intern at AutoWhat building Next.js 15
 
       if (!modalOverlay) return;
 
-      function openModal() {
+      function openModal(e) {
+        if (e && e.preventDefault) e.preventDefault();
         modalOverlay.classList.add('open');
         document.body.style.overflow = 'hidden';
       }
@@ -1646,11 +1758,11 @@ if (result.matchedCount === 0) {
       if (!el) return;
 
       const roles = [
-        'AI Full-Stack Systems',
+        'Full-Stack Developer',
         'Next.js 15 & TypeScript Apps',
+        'Real-Time Node.js & Socket Systems',
         'YOLOv8 Edge Computer Vision',
-        'High-Concurrency Redis Engines',
-        'Distributed Real-Time Platforms'
+        'High-Concurrency Redis Engines'
       ];
 
       let roleIdx = 0;
