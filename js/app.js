@@ -2257,7 +2257,6 @@ function initReelsViewer() {
   const feed = document.getElementById('reels-feed');
   const openHeroBtn = document.getElementById('open-reels-btn');
   const closeBtn = document.getElementById('close-reels-modal');
-  const muteBtn = document.getElementById('reels-mute-btn');
   const counterEl = document.getElementById('reels-counter');
   const prevBtn = document.getElementById('reels-prev-btn');
   const nextBtn = document.getElementById('reels-next-btn');
@@ -2266,7 +2265,6 @@ function initReelsViewer() {
   if (!modal || !feed) return;
 
   const slides = Array.from(feed.querySelectorAll('.reel-slide'));
-  let isMuted = true;
   let activeIndex = 0;
 
   function updateCounter(idx) {
@@ -2348,7 +2346,7 @@ function initReelsViewer() {
     if (!video.src && video.dataset.src) {
       video.src = video.dataset.src;
     }
-    video.muted = isMuted;
+    video.muted = true;
     slide.classList.remove('paused');
     video.play().catch(() => {});
   }
@@ -2401,18 +2399,6 @@ function initReelsViewer() {
       slide?.classList.add('paused');
     }
   });
-
-  // Mute / Unmute toggle
-  if (muteBtn) {
-    muteBtn.addEventListener('click', () => {
-      isMuted = !isMuted;
-      slides.forEach((s) => {
-        const v = s.querySelector('video');
-        if (v) v.muted = isMuted;
-      });
-      muteBtn.textContent = isMuted ? '🔇 Muted' : '🔊 Sound On';
-    });
-  }
 
   // Open triggers
   if (openHeroBtn) {
