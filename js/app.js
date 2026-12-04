@@ -10,7 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
   init3DStarfield();
   initHero3DCanvas();
   initContactEarth3D();
-  init3DTiltCards();
   initArchitectureExplorer();
   initProjectFiltering();
   initTerminal();
@@ -22,6 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initCaseStudyModal();
   initBackgroundMusic();
   initHeroTypewriter();
+  initCustomCursor();
+  initMagneticButton();
+  initISTClock();
+  initLenisAndMotion();
+  initReelsViewer();
 });
 
 /* --------------------------------------------------------------------------
@@ -284,9 +288,9 @@ function init3DStarfield() {
 
       if (px >= 0 && px <= width && py >= 0 && py <= height && z > -fov) {
         const baseColor = isLight
-          ? (star.isAlt ? 'rgba(124, 58, 237, ' : 'rgba(99, 102, 241, ')
-          : (star.isAlt ? 'rgba(255, 255, 255, ' : 'rgba(145, 94, 255, ');
-        const alphaMultiplier = isLight ? 0.45 : 0.95;
+          ? (star.isAlt ? 'rgba(77, 124, 15, ' : 'rgba(10, 10, 15, ')
+          : (star.isAlt ? 'rgba(255, 255, 255, ' : 'rgba(198, 255, 61, ');
+        const alphaMultiplier = isLight ? 0.35 : 0.85;
         const alpha = Math.min(1, Math.max(0.12, (1 - z / 1500) * alphaMultiplier));
         ctx.beginPath();
         ctx.arc(px, py, star.radius * scale * 1.5, 0, Math.PI * 2);
@@ -513,7 +517,7 @@ function initHero3DCanvas() {
       if (a === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = isLight ? 'rgba(124, 58, 237, 0.45)' : 'rgba(145, 94, 255, 0.45)';
+    ctx.strokeStyle = isLight ? 'rgba(77, 124, 15, 0.45)' : 'rgba(198, 255, 61, 0.45)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -536,7 +540,7 @@ function initHero3DCanvas() {
       if (a === 0) ctx.moveTo(px, py);
       else ctx.lineTo(px, py);
     }
-    ctx.strokeStyle = isLight ? 'rgba(99, 102, 241, 0.35)' : 'rgba(255, 255, 255, 0.35)';
+    ctx.strokeStyle = isLight ? 'rgba(10, 10, 15, 0.25)' : 'rgba(255, 255, 255, 0.35)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
@@ -550,7 +554,7 @@ function initHero3DCanvas() {
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(p2.x, p2.y);
-      ctx.strokeStyle = isLight ? `rgba(124, 58, 237, ${alpha})` : `rgba(145, 94, 255, ${alpha})`;
+      ctx.strokeStyle = isLight ? `rgba(77, 124, 15, ${alpha})` : `rgba(198, 255, 61, ${alpha})`;
       ctx.lineWidth = 1.8 * Math.max(p1.scale, p2.scale);
       ctx.stroke();
     });
@@ -559,8 +563,8 @@ function initHero3DCanvas() {
     projected.forEach(p => {
       ctx.beginPath();
       ctx.arc(p.x, p.y, 4 * p.scale, 0, Math.PI * 2);
-      ctx.fillStyle = isLight ? '#7c3aed' : '#ffffff';
-      ctx.shadowColor = isLight ? '#7c3aed' : '#ffffff';
+      ctx.fillStyle = isLight ? '#4d7c0f' : '#ffffff';
+      ctx.shadowColor = isLight ? '#4d7c0f' : '#c6ff3d';
       ctx.shadowBlur = 10;
       ctx.fill();
       ctx.shadowBlur = 0;
@@ -569,13 +573,13 @@ function initHero3DCanvas() {
     // Central core glow
     const coreGrad = ctx.createRadialGradient(cx, cy, 5, cx, cy, radius * 0.75);
     if (isLight) {
-      coreGrad.addColorStop(0, 'rgba(124, 58, 237, 0.35)');
-      coreGrad.addColorStop(0.5, 'rgba(124, 58, 237, 0.15)');
-      coreGrad.addColorStop(1, 'rgba(124, 58, 237, 0)');
+      coreGrad.addColorStop(0, 'rgba(198, 255, 61, 0.45)');
+      coreGrad.addColorStop(0.5, 'rgba(77, 124, 15, 0.15)');
+      coreGrad.addColorStop(1, 'rgba(77, 124, 15, 0)');
     } else {
-      coreGrad.addColorStop(0, 'rgba(145, 94, 255, 0.55)');
-      coreGrad.addColorStop(0.5, 'rgba(145, 94, 255, 0.25)');
-      coreGrad.addColorStop(1, 'rgba(145, 94, 255, 0)');
+      coreGrad.addColorStop(0, 'rgba(198, 255, 61, 0.48)');
+      coreGrad.addColorStop(0.5, 'rgba(198, 255, 61, 0.18)');
+      coreGrad.addColorStop(1, 'rgba(198, 255, 61, 0)');
     }
     ctx.fillStyle = coreGrad;
     ctx.beginPath();
@@ -707,12 +711,12 @@ function initContactEarth3D() {
     // Atmosphere halo glow
     const halo = ctx.createRadialGradient(cx, cy, globeRadius * 0.8, cx, cy, globeRadius * 1.25);
     if (isLight) {
-      halo.addColorStop(0, 'rgba(124, 58, 237, 0.25)');
-      halo.addColorStop(0.5, 'rgba(99, 102, 241, 0.1)');
+      halo.addColorStop(0, 'rgba(198, 255, 61, 0.35)');
+      halo.addColorStop(0.5, 'rgba(77, 124, 15, 0.12)');
       halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
     } else {
-      halo.addColorStop(0, 'rgba(145, 94, 255, 0.35)');
-      halo.addColorStop(0.5, 'rgba(145, 94, 255, 0.15)');
+      halo.addColorStop(0, 'rgba(198, 255, 61, 0.28)');
+      halo.addColorStop(0.5, 'rgba(198, 255, 61, 0.1)');
       halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
     }
     ctx.fillStyle = halo;
@@ -723,13 +727,13 @@ function initContactEarth3D() {
     // Earth Core
     const earthBase = ctx.createRadialGradient(cx - globeRadius * 0.3, cy - globeRadius * 0.3, 10, cx, cy, globeRadius);
     if (isLight) {
-      earthBase.addColorStop(0, '#f1f5f9');
-      earthBase.addColorStop(0.7, '#e2e8f0');
-      earthBase.addColorStop(1, '#cbd5e1');
+      earthBase.addColorStop(0, '#f8f6f0');
+      earthBase.addColorStop(0.7, '#e5e0d5');
+      earthBase.addColorStop(1, '#d1cbc0');
     } else {
-      earthBase.addColorStop(0, '#1c1c1c');
-      earthBase.addColorStop(0.7, '#0b0b0b');
-      earthBase.addColorStop(1, '#000000');
+      earthBase.addColorStop(0, '#181822');
+      earthBase.addColorStop(0.7, '#0d0d14');
+      earthBase.addColorStop(1, '#050508');
     }
     ctx.fillStyle = earthBase;
     ctx.beginPath();
@@ -751,7 +755,7 @@ function initContactEarth3D() {
           else ctx.lineTo(px, py);
         }
       }
-      ctx.strokeStyle = isLight ? 'rgba(124, 58, 237, 0.35)' : 'rgba(145, 94, 255, 0.22)';
+      ctx.strokeStyle = isLight ? 'rgba(77, 124, 15, 0.35)' : 'rgba(198, 255, 61, 0.22)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -771,7 +775,7 @@ function initContactEarth3D() {
           else ctx.lineTo(px, py);
         }
       }
-      ctx.strokeStyle = isLight ? 'rgba(99, 102, 241, 0.3)' : 'rgba(255, 255, 255, 0.22)';
+      ctx.strokeStyle = isLight ? 'rgba(10, 10, 15, 0.2)' : 'rgba(255, 255, 255, 0.18)';
       ctx.lineWidth = 1;
       ctx.stroke();
     }
@@ -779,9 +783,9 @@ function initContactEarth3D() {
     // Outer Rim Glow
     ctx.beginPath();
     ctx.arc(cx, cy, globeRadius, 0, Math.PI * 2);
-    ctx.strokeStyle = isLight ? 'rgba(124, 58, 237, 0.7)' : 'rgba(145, 94, 255, 0.7)';
+    ctx.strokeStyle = isLight ? 'rgba(77, 124, 15, 0.7)' : 'rgba(198, 255, 61, 0.7)';
     ctx.lineWidth = 2;
-    ctx.shadowColor = isLight ? '#7c3aed' : '#915eff';
+    ctx.shadowColor = isLight ? '#4d7c0f' : '#c6ff3d';
     ctx.shadowBlur = 15;
     ctx.stroke();
     ctx.shadowBlur = 0;
@@ -806,286 +810,441 @@ function initContactEarth3D() {
   }
 }
 
-    /* --------------------------------------------------------------------------
-       6. Interactive 3D Tilt Cards (Mouse Parallax Tilt on Hover)
-       -------------------------------------------------------------------------- */
-    function init3DTiltCards() {
-      const cards = document.querySelectorAll('.overview-card-wrapper, .project-3d-card, .about-photo-card');
+/* --------------------------------------------------------------------------
+   6. Interactive 3D Tilt Cards (Mouse Parallax Tilt on Hover)
+   -------------------------------------------------------------------------- */
+function init3DTiltCards() {
+  const cards = document.querySelectorAll('.overview-card-wrapper, .project-3d-card, .about-photo-card');
 
-      cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
 
-          const centerX = rect.width / 2;
-          const centerY = rect.height / 2;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
 
-          const rotateX = ((y - centerY) / centerY) * -12;
-          const rotateY = ((x - centerX) / centerX) * 12;
+      const rotateX = ((y - centerY) / centerY) * -12;
+      const rotateY = ((x - centerX) / centerX) * 12;
 
-          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
-        });
+      card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px)`;
+    });
 
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
-        });
-      });
-    }
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)`;
+    });
+  });
+}
 
-    /* --------------------------------------------------------------------------
-       7. Interactive System Architecture Explorer
-       -------------------------------------------------------------------------- */
-    const architectureData = {
-      cinebook: {
-        nodes: {
-          client: {
-            title: 'Client Request & WebSocket',
-            badge: 'Incoming Traffic',
-            desc: 'Concurrent seat selection triggers a dual pathway: HTTP POST for immediate reservation attempt and persistent WebSocket connection via Socket.io for seat lock events.',
-            code: `// Client WebSocket seat listener\nsocket.on("seat:locked", ({ seatId, userId, ttl }) => {\n  renderSeatState(seatId, "LOCKED", ttl);\n});`
-          },
-          gateway: {
-            title: 'Node.js / Express API Gateway',
-            badge: 'Rate Limiter & Validation',
-            desc: 'Sanitizes input parameters (seatId, venueId, userJwt). Implements token bucket rate limiting to prevent spam attacks during high-demand movie drops.',
-            code: `// Express Route Handler\nrouter.post("/api/v1/seats/:id/reserve", authMiddleware, async (req, res) => {\n  const { seatId } = req.params;\n  const lockAcquired = await redisLockService.acquire(seatId, req.user.id);\n  ...\n});`
-          },
-          redis: {
-            title: 'Redis SET NX Atomic Lock Engine',
-            badge: 'Distributed Concurrency',
-            desc: 'Uses Redis SET NX PX (set if not exists with millisecond TTL). Guarantees strict linearizability across 100+ simultaneous requests for the exact same seat, eliminating double booking.',
-            code: `// Atomic lock with 600-second TTL\nconst result = await redis.set(\n  \`lock:seat:\${seatId}\`,\n  userId,\n  "NX",\n  "EX",\n  600\n);\nif (!result) throw new SeatAlreadyReservedError();`
-          },
-          postgres: {
-            title: 'PostgreSQL Relational Storage',
-            badge: 'ACID Transaction DB',
-            desc: 'Once payment webhook succeeds, commits permanent ticket row inside an ACID transaction with foreign key constraints. Relieves database from handling seat lock contention.',
-            code: `BEGIN;\nUPDATE seats SET status = 'SOLD', booked_by = $1 WHERE id = $2;\nINSERT INTO bookings (seat_id, user_id, amount) VALUES ($2, $1, $3);\nCOMMIT;`
-          },
-          websocket: {
-            title: 'Socket.io Cluster Broadcaster',
-            badge: 'Real-Time Sync (<100ms)',
-            desc: 'Broadcasting engine publishes state change across client nodes. Syncs state to under 100ms latency, updating user screens in real time without polling.',
-            code: `// Real-time broadcast to room\nio.to(\`auditorium:\${venueId}\`).emit("seat:state_change", {\n  seatId,\n  status: "LOCKED",\n  expiresIn: 600\n});`
-          }
-        }
+/* --------------------------------------------------------------------------
+   7. Interactive System Architecture Explorer
+   -------------------------------------------------------------------------- */
+const architectureData = {
+  cinebook: {
+    nodes: {
+      client: {
+        title: 'Client Request & WebSocket',
+        badge: 'Incoming Traffic',
+        desc: 'Concurrent seat selection triggers a dual pathway: HTTP POST for immediate reservation attempt and persistent WebSocket connection via Socket.io for seat lock events.',
+        code: `// Client WebSocket seat listener\nsocket.on("seat:locked", ({ seatId, userId, ttl }) => {\n  renderSeatState(seatId, "LOCKED", ttl);\n});`
       },
-      cctv: {
-        nodes: {
-          rtsp: {
-            title: 'Building NVR (15+ Cameras)',
-            badge: 'Video Ingestion',
-            desc: 'Building Network Video Recorder feeds multiple H.264/H.265 RTSP streams. To prevent bandwidth saturation, inference worker requests the secondary low-resolution sub-stream (480p) instead of 4K main streams.',
-            code: `// RTSP Sub-stream URI configuration\nrtsp://admin:pass@192.168.1.120:554/Streaming/Channels/102\n// Channels/102 is the low-bitrate sub-stream for computer vision`
-          },
-          fastapi: {
-            title: 'Python / FastAPI Inference Worker',
-            badge: 'Async Pipeline',
-            desc: 'Runs on an on-premise edge machine adjacent to the NVR. Captures frames asynchronously using OpenCV with frame-skipping logic to maintain real-time frame rates under high camera load.',
-            code: `@app.on_event("startup")\nasync def spawn_camera_workers():\n  for cam_id, stream_url in CAMERAS.items():\n    asyncio.create_task(run_rtsp_tracker(cam_id, stream_url))`
-          },
-          yolo: {
-            title: 'YOLOv8 Edge Detection',
-            badge: 'Object Detection',
-            desc: 'Customized YOLOv8 nano/small model fine-tuned for human detection. Processes sub-stream frames with high accuracy and minimal GPU/CPU overhead on local hardware.',
-            code: `results = yolo_model.predict(\n  source=frame,\n  classes=[0], // Class 0 = Person\n  conf=0.45,\n  imgsz=640,\n  verbose=False\n)`
-          },
-          bytetrack: {
-            title: 'ByteTrack Multi-Object Tracker',
-            badge: 'Trajectory Association',
-            desc: 'Maintains consistent IDs across frames even during brief occlusions or people crossing paths, enabling accurate headcount and dwell-time metrics.',
-            code: `online_targets = tracker.update(\n  output_results=detections,\n  img_info=frame.shape,\n  img_size=frame.shape\n)`
-          },
-          netbird: {
-            title: 'NetBird Private Mesh VPN Tunnel',
-            badge: 'Zero-Trust Secure Access',
-            desc: 'Eliminates open ports and port-forwarding on the building router. Creates an encrypted WireGuard peer-to-peer overlay tunnel connecting the edge machine directly to central monitoring.',
-            code: `# NetBird WireGuard secure peer overlay\nnetbird up --setup-key \${NETBIRD_SETUP_KEY}\n# Connects private 100.x.x.x mesh network without exposed ports`
-          }
-        }
+      gateway: {
+        title: 'Node.js / Express API Gateway',
+        badge: 'Rate Limiter & Validation',
+        desc: 'Sanitizes input parameters (seatId, venueId, userJwt). Implements token bucket rate limiting to prevent spam attacks during high-demand movie drops.',
+        code: `// Express Route Handler\nrouter.post("/api/v1/seats/:id/reserve", authMiddleware, async (req, res) => {\n  const { seatId } = req.params;\n  const lockAcquired = await redisLockService.acquire(seatId, req.user.id);\n  ...\n});`
       },
-      aahar: {
-        nodes: {
-          nextjs: {
-            title: 'Next.js 15 Client & App Router',
-            badge: 'React Server Components',
-            desc: 'Server-rendered pages for ultra-fast initial loads paired with interactive React client components for dynamic order tables, real-time inventory adjustments, and responsive dashboard charts.',
-            code: `// app/inventory/page.tsx\nexport default async function InventoryPage() {\n  const session = await getServerSession(authOptions);\n  const stockData = await getInventoryStock(session.orgId);\n  return <InventoryClientView initialData={stockData} />;\n}`
-          },
-          rbac: {
-            title: 'RBAC Permission Middleware',
-            badge: 'Security & Access Control',
-            desc: 'Granular role-based middleware guarding inventory adjustments, supplier pricing, and invoice approvals across Owner, Admin, Manager, and Warehouse Operator roles.',
-            code: `export async function middleware(req: NextRequest) {\n  const token = await getToken({ req });\n  const hasAccess = checkPermission(token?.role, req.nextUrl.pathname);\n  if (!hasAccess) return NextResponse.redirect(new URL("/unauthorized", req.url));\n}`
-          },
-          inventory: {
-            title: 'Automated Inventory & Ledger Engine',
-            badge: 'State Machine & Auditing',
-            desc: 'Handles material intake, dispatch deductions, and automated reorder alerts with atomic document updates in MongoDB to prevent negative inventory balances.',
-            code: `await InventoryModel.updateOne(\n  { sku: itemSku, currentStock: { $gte: quantity } },\n  { $inc: { currentStock: -quantity }, $push: { logs: auditEntry } }\n);`
-          },
-          invoicing: {
-            title: 'Invoicing & Automated Payment Flows',
-            badge: 'Financial Pipeline',
-            desc: 'Generates GST-compliant invoices, coordinates multi-stage approval, and triggers webhook payment reconciliation with PDF export.',
-            code: `const invoice = await generateInvoicePDF({\n  orderId,\n  taxBreakup: calculateGst(items),\n  clientBillingDetails\n});\nawait sendInvoiceEmail(invoice.url);`
-          },
-          mongodb: {
-            title: 'MongoDB Production Cluster',
-            badge: 'Document Store & Indexing',
-            desc: 'Optimized schema with compound indexes on { organizationId, createdAt } and { sku, warehouseId } for sub-millisecond query response on thousands of SKU records.',
-            code: `InventorySchema.index({ organizationId: 1, sku: 1 }, { unique: true });\nInvoiceSchema.index({ status: 1, dueDate: 1 });`
-          }
+      redis: {
+        title: 'Redis SET NX Atomic Lock Engine',
+        badge: 'Distributed Concurrency',
+        desc: 'Uses Redis SET NX PX (set if not exists with millisecond TTL). Guarantees strict linearizability across 100+ simultaneous requests for the exact same seat, eliminating double booking.',
+        code: `// Atomic lock with 600-second TTL\nconst result = await redis.set(\n  \`lock:seat:\${seatId}\`,\n  userId,\n  "NX",\n  "EX",\n  600\n);\nif (!result) throw new SeatAlreadyReservedError();`
+      },
+      postgres: {
+        title: 'PostgreSQL Relational Storage',
+        badge: 'ACID Transaction DB',
+        desc: 'Once payment webhook succeeds, commits permanent ticket row inside an ACID transaction with foreign key constraints. Relieves database from handling seat lock contention.',
+        code: `BEGIN;\nUPDATE seats SET status = 'SOLD', booked_by = $1 WHERE id = $2;\nINSERT INTO bookings (seat_id, user_id, amount) VALUES ($2, $1, $3);\nCOMMIT;`
+      },
+      websocket: {
+        title: 'Socket.io Cluster Broadcaster',
+        badge: 'Real-Time Sync (<100ms)',
+        desc: 'Broadcasting engine publishes state change across client nodes. Syncs state to under 100ms latency, updating user screens in real time without polling.',
+        code: `// Real-time broadcast to room\nio.to(\`auditorium:\${venueId}\`).emit("seat:state_change", {\n  seatId,\n  status: "LOCKED",\n  expiresIn: 600\n});`
+      }
+    }
+  },
+  cctv: {
+    nodes: {
+      rtsp: {
+        title: 'Building NVR (15+ Cameras)',
+        badge: 'Video Ingestion',
+        desc: 'Building Network Video Recorder feeds multiple H.264/H.265 RTSP streams. To prevent bandwidth saturation, inference worker requests the secondary low-resolution sub-stream (480p) instead of 4K main streams.',
+        code: `// RTSP Sub-stream URI configuration\nrtsp://admin:pass@192.168.1.120:554/Streaming/Channels/102\n// Channels/102 is the low-bitrate sub-stream for computer vision`
+      },
+      fastapi: {
+        title: 'Python / FastAPI Inference Worker',
+        badge: 'Async Pipeline',
+        desc: 'Runs on an on-premise edge machine adjacent to the NVR. Captures frames asynchronously using OpenCV with frame-skipping logic to maintain real-time frame rates under high camera load.',
+        code: `@app.on_event("startup")\nasync def spawn_camera_workers():\n  for cam_id, stream_url in CAMERAS.items():\n    asyncio.create_task(run_rtsp_tracker(cam_id, stream_url))`
+      },
+      yolo: {
+        title: 'YOLOv8 Edge Detection',
+        badge: 'Object Detection',
+        desc: 'Customized YOLOv8 nano/small model fine-tuned for human detection. Processes sub-stream frames with high accuracy and minimal GPU/CPU overhead on local hardware.',
+        code: `results = yolo_model.predict(\n  source=frame,\n  classes=[0], // Class 0 = Person\n  conf=0.45,\n  imgsz=640,\n  verbose=False\n)`
+      },
+      bytetrack: {
+        title: 'ByteTrack Multi-Object Tracker',
+        badge: 'Trajectory Association',
+        desc: 'Maintains consistent IDs across frames even during brief occlusions or people crossing paths, enabling accurate headcount and dwell-time metrics.',
+        code: `online_targets = tracker.update(\n  output_results=detections,\n  img_info=frame.shape,\n  img_size=frame.shape\n)`
+      },
+      netbird: {
+        title: 'NetBird Private Mesh VPN Tunnel',
+        badge: 'Zero-Trust Secure Access',
+        desc: 'Eliminates open ports and port-forwarding on the building router. Creates an encrypted WireGuard peer-to-peer overlay tunnel connecting the edge machine directly to central monitoring.',
+        code: `# NetBird WireGuard secure peer overlay\nnetbird up --setup-key \${NETBIRD_SETUP_KEY}\n# Connects private 100.x.x.x mesh network without exposed ports`
+      }
+    }
+  },
+  aahar: {
+    nodes: {
+      nextjs: {
+        title: 'Next.js 15 Client & App Router',
+        badge: 'Client UI + SWR',
+        desc: 'Built on the Next.js 15 App Router with interactive "use client" views powered by SWR data fetching against Next.js API Route Handlers, protected by custom jose JWT HTTP-only cookie RBAC middleware.',
+        code: `// app/(app)/raw-materials/page.tsx\n"use client";\nimport useSWR from "swr";\nimport { fetcher } from "@/lib/format";\n\nexport default function RawMaterialsPage() {\n  const { data, mutate } = useSWR("/api/raw-materials", fetcher);\n  return <InventoryLedgerTable items={data?.items ?? []} onRefresh={mutate} />;\n}`
+      },
+      rbac: {
+        title: 'RBAC Permission Middleware',
+        badge: 'Security & Access Control',
+        desc: 'Granular role-based middleware guarding inventory adjustments, supplier pricing, and invoice approvals across Owner, Admin, Manager, and Warehouse Operator roles.',
+        code: `export async function middleware(req: NextRequest) {\n  const token = await getToken({ req });\n  const hasAccess = checkPermission(token?.role, req.nextUrl.pathname);\n  if (!hasAccess) return NextResponse.redirect(new URL("/unauthorized", req.url));\n}`
+      },
+      inventory: {
+        title: 'Automated Inventory & Ledger Engine',
+        badge: 'State Machine & Auditing',
+        desc: 'Handles material intake, dispatch deductions, and automated reorder alerts with atomic document updates in MongoDB to prevent negative inventory balances.',
+        code: `await InventoryModel.updateOne(\n  { sku: itemSku, currentStock: { $gte: quantity } },\n  { $inc: { currentStock: -quantity }, $push: { logs: auditEntry } }\n);`
+      },
+      invoicing: {
+        title: 'Invoicing & Automated Payment Flows',
+        badge: 'Financial Pipeline',
+        desc: 'Generates GST-compliant invoices, coordinates multi-stage approval, and triggers webhook payment reconciliation with PDF export.',
+        code: `const invoice = await generateInvoicePDF({\n  orderId,\n  taxBreakup: calculateGst(items),\n  clientBillingDetails\n});\nawait sendInvoiceEmail(invoice.url);`
+      },
+      mongodb: {
+        title: 'MongoDB Production Cluster',
+        badge: 'Document Store & Indexing',
+        desc: 'Optimized schema with compound indexes on { organizationId, createdAt } and { sku, warehouseId } for sub-millisecond query response on thousands of SKU records.',
+        code: `InventorySchema.index({ organizationId: 1, sku: 1 }, { unique: true });\nInvoiceSchema.index({ status: 1, dueDate: 1 });`
+      }
+    }
+  }
+};
+
+function initArchitectureExplorer() {
+  const tabBtns = document.querySelectorAll('.arch-tab-btn');
+  const tabPanels = document.querySelectorAll('.arch-tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetArch = btn.getAttribute('data-arch');
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabPanels.forEach(p => p.classList.remove('active'));
+
+      btn.classList.add('active');
+      const activePanel = document.getElementById(`arch-${targetArch}`);
+      if (activePanel) {
+        activePanel.classList.add('active');
+      }
+    });
+  });
+
+  document.querySelectorAll('.arch-node').forEach(node => {
+    node.addEventListener('click', () => {
+      const archKey = node.getAttribute('data-arch-key');
+      const nodeKey = node.getAttribute('data-node-key');
+
+      const parentPipeline = node.closest('.arch-tab-content');
+      parentPipeline.querySelectorAll('.arch-node').forEach(n => n.classList.remove('selected'));
+      node.classList.add('selected');
+
+      const data = architectureData[archKey]?.nodes[nodeKey];
+      if (data) {
+        const inspector = parentPipeline.querySelector('.arch-inspector-box');
+        if (inspector) {
+          inspector.querySelector('.inspector-node-title').textContent = data.title;
+          inspector.querySelector('.inspector-tag').textContent = data.badge;
+          inspector.querySelector('.inspector-desc').textContent = data.desc;
+          inspector.querySelector('.inspector-code').textContent = data.code;
         }
       }
-    };
+    });
+  });
+}
 
-    function initArchitectureExplorer() {
-      const tabBtns = document.querySelectorAll('.arch-tab-btn');
-      const tabPanels = document.querySelectorAll('.arch-tab-content');
+/* --------------------------------------------------------------------------
+   8. Project Filtering Logic
+   -------------------------------------------------------------------------- */
+function initProjectFiltering() {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = Array.from(document.querySelectorAll('.editorial-project-card'));
+  const viewport = document.getElementById('projects-pin-wrapper');
+  const track = document.getElementById('projects-horizontal-track');
+  const prevBtn = document.getElementById('projects-prev-btn');
+  const nextBtn = document.getElementById('projects-next-btn');
+  const dotsContainer = document.getElementById('projects-dots');
+  const switcherContainer = document.getElementById('projects-switcher-strip');
 
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetArch = btn.getAttribute('data-arch');
+  if (!viewport || !track || !projectCards.length) return;
 
-          tabBtns.forEach(b => b.classList.remove('active'));
-          tabPanels.forEach(p => p.classList.remove('active'));
+  let activeCards = [...projectCards];
+  let currentIndex = 0;
 
-          btn.classList.add('active');
-          const activePanel = document.getElementById(`arch-${targetArch}`);
-          if (activePanel) {
-            activePanel.classList.add('active');
-          }
-        });
-      });
+  function getSlideStep() {
+    const gapVal = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap || '0') || 0;
+    return viewport.clientWidth + gapVal;
+  }
 
-      document.querySelectorAll('.arch-node').forEach(node => {
-        node.addEventListener('click', () => {
-          const archKey = node.getAttribute('data-arch-key');
-          const nodeKey = node.getAttribute('data-node-key');
-
-          const parentPipeline = node.closest('.arch-tab-content');
-          parentPipeline.querySelectorAll('.arch-node').forEach(n => n.classList.remove('selected'));
-          node.classList.add('selected');
-
-          const data = architectureData[archKey]?.nodes[nodeKey];
-          if (data) {
-            const inspector = parentPipeline.querySelector('.arch-inspector-box');
-            if (inspector) {
-              inspector.querySelector('.inspector-node-title').textContent = data.title;
-              inspector.querySelector('.inspector-tag').textContent = data.badge;
-              inspector.querySelector('.inspector-desc').textContent = data.desc;
-              inspector.querySelector('.inspector-code').textContent = data.code;
-            }
-          }
-        });
+  function renderDots() {
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      activeCards.forEach((card, idx) => {
+        const dot = document.createElement('button');
+        dot.className = `project-dot-btn${idx === currentIndex ? ' active' : ''}`;
+        dot.setAttribute('aria-label', `Show project ${idx + 1}`);
+        dot.addEventListener('click', () => goToCard(idx));
+        dotsContainer.appendChild(dot);
       });
     }
 
-    /* --------------------------------------------------------------------------
-       8. Project Filtering Logic
-       -------------------------------------------------------------------------- */
-    function initProjectFiltering() {
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const projectCards = document.querySelectorAll('.project-3d-card');
+    if (switcherContainer) {
+      switcherContainer.innerHTML = '';
+      activeCards.forEach((card, idx) => {
+        const title = card.querySelector('.project-title')?.textContent?.trim() || `Project ${idx + 1}`;
+        const hasVideo = card.dataset.hasVideo === 'true';
+        const pill = document.createElement('button');
+        pill.className = `project-switch-pill${idx === currentIndex ? ' active' : ''}`;
+        pill.type = 'button';
+        pill.innerHTML = `<span class="switch-num">${String(idx + 1).padStart(2, '0')}</span><span class="switch-name">${title}</span>${hasVideo ? '<span class="switch-video-dot" title="Includes video explainer">▶</span>' : ''}`;
+        pill.addEventListener('click', () => goToCard(idx));
+        switcherContainer.appendChild(pill);
+      });
+    }
+  }
 
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
+  function goToCard(idx) {
+    if (!activeCards.length) return;
+    currentIndex = Math.max(0, Math.min(activeCards.length - 1, idx));
+    const offset = currentIndex * getSlideStep();
+    track.style.transform = `translateX(-${offset}px)`;
 
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
+    activeCards.forEach((card, i) => {
+      card.classList.toggle('is-active-card', i === currentIndex);
+    });
 
-          projectCards.forEach(card => {
-            const categories = card.getAttribute('data-category') || '';
-            if (filter === 'all' || categories.includes(filter)) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
+    if (prevBtn) prevBtn.disabled = currentIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentIndex >= activeCards.length - 1;
+
+    if (dotsContainer) {
+      dotsContainer.querySelectorAll('.project-dot-btn').forEach((d, i) => {
+        d.classList.toggle('active', i === currentIndex);
       });
     }
 
-    /* --------------------------------------------------------------------------
-       9. Developer Terminal Emulator
-       -------------------------------------------------------------------------- */
-    function initTerminal() {
-      const overlay = document.querySelector('.terminal-modal-overlay');
-      const toggleBtns = document.querySelectorAll('.btn-terminal-toggle');
-      const closeBtns = document.querySelectorAll('.terminal-close-btn');
-      const terminalInput = document.getElementById('terminal-cli-input');
-      const terminalOutput = document.getElementById('terminal-cli-output');
-      const quickChips = document.querySelectorAll('.term-chip');
-
-      if (!overlay || !terminalInput || !terminalOutput) return;
-
-      const commandHistory = [];
-      let historyIndex = -1;
-
-      function openTerminal() {
-        overlay.classList.add('open');
-        terminalInput.focus();
-      }
-
-      function closeTerminal() {
-        overlay.classList.remove('open');
-      }
-
-      toggleBtns.forEach(btn => btn.addEventListener('click', openTerminal));
-      closeBtns.forEach(btn => btn.addEventListener('click', closeTerminal));
-
-      overlay.addEventListener('click', (e) => {
-        if (e.target === overlay) closeTerminal();
+    if (switcherContainer) {
+      switcherContainer.querySelectorAll('.project-switch-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === currentIndex);
       });
+    }
+  }
 
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && overlay.classList.contains('open')) {
-          closeTerminal();
+  // Click peeking adjacent card to bring it into focus
+  projectCards.forEach((card) => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, .project-img-wrapper')) return;
+      const idx = activeCards.indexOf(card);
+      if (idx !== -1 && idx !== currentIndex) {
+        goToCard(idx);
+      }
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    const offset = currentIndex * getSlideStep();
+    track.style.transform = `translateX(-${offset}px)`;
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter');
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      activeCards = [];
+      projectCards.forEach(card => {
+        const categories = card.getAttribute('data-category') || '';
+        if (filter === 'all' || categories.includes(filter)) {
+          card.style.display = 'grid';
+          activeCards.push(card);
+        } else {
+          card.style.display = 'none';
+          card.classList.remove('is-active-card');
         }
       });
 
-      quickChips.forEach(chip => {
-        chip.addEventListener('click', () => {
-          const cmd = chip.getAttribute('data-cmd');
-          if (cmd) executeCommand(cmd);
-        });
-      });
+      currentIndex = 0;
+      renderDots();
+      goToCard(0);
+    });
+  });
 
-      terminalInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          const cmd = terminalInput.value.trim();
-          if (cmd) {
-            commandHistory.push(cmd);
-            historyIndex = commandHistory.length;
-            executeCommand(cmd);
-            terminalInput.value = '';
-          }
-        } else if (e.key === 'ArrowUp') {
-          if (historyIndex > 0) {
-            historyIndex--;
-            terminalInput.value = commandHistory[historyIndex];
-          }
-        } else if (e.key === 'ArrowDown') {
-          if (historyIndex < commandHistory.length - 1) {
-            historyIndex++;
-            terminalInput.value = commandHistory[historyIndex];
-          } else {
-            historyIndex = commandHistory.length;
-            terminalInput.value = '';
-          }
-        }
-      });
+  if (prevBtn) prevBtn.addEventListener('click', () => goToCard(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => goToCard(currentIndex + 1));
 
-      function executeCommand(rawCmd) {
-        const cmd = rawCmd.toLowerCase().trim();
-        printLine(`<span style="color:#915eff">sarvesh@sfit-mumbai:~$</span> ${escapeHtml(rawCmd)}`);
+  // Touch & Mouse Swipe Gestures
+  let startX = 0;
+  let deltaX = 0;
+  let isSwiping = false;
+  let didSwipe = false;
 
-        switch (cmd) {
-          case 'help':
-            printLine(`
+  function startSwipe(clientX, target) {
+    if (target.closest('button, a')) return;
+    isSwiping = true;
+    didSwipe = false;
+    startX = clientX;
+    deltaX = 0;
+    viewport.classList.add('is-dragging');
+  }
+
+  function moveSwipe(clientX) {
+    if (!isSwiping) return;
+    deltaX = clientX - startX;
+    if (Math.abs(deltaX) > 10) didSwipe = true;
+    const baseOffset = -currentIndex * getSlideStep();
+    track.style.transform = `translateX(${baseOffset + deltaX}px)`;
+  }
+
+  function endSwipe() {
+    if (!isSwiping) return;
+    isSwiping = false;
+    viewport.classList.remove('is-dragging');
+
+    if (deltaX < -55 && currentIndex < activeCards.length - 1) {
+      goToCard(currentIndex + 1);
+    } else if (deltaX > 55 && currentIndex > 0) {
+      goToCard(currentIndex - 1);
+    } else {
+      goToCard(currentIndex);
+    }
+    deltaX = 0;
+  }
+
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.target);
+  }, { passive: true });
+  viewport.addEventListener('touchmove', (e) => {
+    if (isSwiping && e.touches.length === 1) moveSwipe(e.touches[0].clientX);
+  }, { passive: true });
+  viewport.addEventListener('touchend', endSwipe);
+
+  viewport.addEventListener('mousedown', (e) => startSwipe(e.clientX, e.target));
+  window.addEventListener('mousemove', (e) => moveSwipe(e.clientX));
+  window.addEventListener('mouseup', endSwipe);
+
+  viewport.addEventListener('click', (e) => {
+    if (didSwipe) {
+      e.stopPropagation();
+      e.preventDefault();
+      didSwipe = false;
+    }
+  }, true);
+
+  renderDots();
+  goToCard(0);
+}
+
+/* --------------------------------------------------------------------------
+   9. Developer Terminal Emulator
+   -------------------------------------------------------------------------- */
+function initTerminal() {
+  const overlay = document.querySelector('.terminal-modal-overlay');
+  const toggleBtns = document.querySelectorAll('.btn-terminal-toggle');
+  const closeBtns = document.querySelectorAll('.terminal-close-btn');
+  const terminalInput = document.getElementById('terminal-cli-input');
+  const terminalOutput = document.getElementById('terminal-cli-output');
+  const quickChips = document.querySelectorAll('.term-chip');
+
+  if (!overlay || !terminalInput || !terminalOutput) return;
+
+  const commandHistory = [];
+  let historyIndex = -1;
+
+  function openTerminal() {
+    overlay.classList.add('open');
+    terminalInput.focus();
+  }
+
+  function closeTerminal() {
+    overlay.classList.remove('open');
+  }
+
+  toggleBtns.forEach(btn => btn.addEventListener('click', openTerminal));
+  closeBtns.forEach(btn => btn.addEventListener('click', closeTerminal));
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeTerminal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) {
+      closeTerminal();
+    }
+  });
+
+  quickChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const cmd = chip.getAttribute('data-cmd');
+      if (cmd) executeCommand(cmd);
+    });
+  });
+
+  terminalInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const cmd = terminalInput.value.trim();
+      if (cmd) {
+        commandHistory.push(cmd);
+        historyIndex = commandHistory.length;
+        executeCommand(cmd);
+        terminalInput.value = '';
+      }
+    } else if (e.key === 'ArrowUp') {
+      if (historyIndex > 0) {
+        historyIndex--;
+        terminalInput.value = commandHistory[historyIndex];
+      }
+    } else if (e.key === 'ArrowDown') {
+      if (historyIndex < commandHistory.length - 1) {
+        historyIndex++;
+        terminalInput.value = commandHistory[historyIndex];
+      } else {
+        historyIndex = commandHistory.length;
+        terminalInput.value = '';
+      }
+    }
+  });
+
+  function executeCommand(rawCmd) {
+    const cmd = rawCmd.toLowerCase().trim();
+    printLine(`<span style="color:#915eff">sarvesh@sfit-mumbai:~$</span> ${escapeHtml(rawCmd)}`);
+
+    switch (cmd) {
+      case 'help':
+        printLine(`
 Available commands:
   <span style="color:#915eff">about</span>         - Engineering bio and background
   <span style="color:#915eff">skills</span>        - Technical skills matrix & tools
@@ -1098,36 +1257,36 @@ Available commands:
   <span style="color:#915eff">clear</span>         - Clear terminal screen
   <span style="color:#915eff">exit</span>          - Close terminal
         `);
-            break;
+        break;
 
-          case 'theme':
-          case 'theme light':
-          case 'theme dark':
-          case 'mode': {
-            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-            let targetTheme = currentTheme === 'light' ? 'dark' : 'light';
-            if (cmd === 'theme light') targetTheme = 'light';
-            if (cmd === 'theme dark') targetTheme = 'dark';
-            if (window.__setPortfolioTheme) {
-              window.__setPortfolioTheme(targetTheme);
-            } else {
-              document.documentElement.setAttribute('data-theme', targetTheme);
-              localStorage.setItem('portfolio-theme', targetTheme);
-            }
-            printLine(`<span style="color:#10b981">✓ Switched to ${targetTheme.toUpperCase()} mode.</span>`);
-            break;
-          }
+      case 'theme':
+      case 'theme light':
+      case 'theme dark':
+      case 'mode': {
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        let targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+        if (cmd === 'theme light') targetTheme = 'light';
+        if (cmd === 'theme dark') targetTheme = 'dark';
+        if (window.__setPortfolioTheme) {
+          window.__setPortfolioTheme(targetTheme);
+        } else {
+          document.documentElement.setAttribute('data-theme', targetTheme);
+          localStorage.setItem('portfolio-theme', targetTheme);
+        }
+        printLine(`<span style="color:#10b981">✓ Switched to ${targetTheme.toUpperCase()} mode.</span>`);
+        break;
+      }
 
-          case 'about':
-            printLine(`
+      case 'about':
+        printLine(`
 <span style="color:#915eff; font-weight:700">Sarvesh Wadkar</span>
 Full-Stack Developer (Next.js, Node, AI) · Recent Graduate (Class of 2026) from SFIT Mumbai.
 Currently an on-site Full Stack Developer Intern at AutoWhat building Next.js 15 enterprise ERPs (Aahar) and Python/FastAPI computer vision workers processing live RTSP streams with YOLOv8 & ByteTrack.
         `);
-            break;
+        break;
 
-          case 'skills':
-            printLine(`
+      case 'skills':
+        printLine(`
 <span style="color:#915eff; font-weight:700">TECHNICAL SKILLS:</span>
 • <span style="color:#c4b5fd">Languages:</span> TypeScript, JavaScript, Python, Java, SQL, HTML5, CSS3
 • <span style="color:#c4b5fd">Frontend:</span> Next.js 15, React.js, Streamlit, Three.js 3D, Responsive UI
@@ -1136,385 +1295,389 @@ Currently an on-site Full Stack Developer Intern at AutoWhat building Next.js 15
 • <span style="color:#c4b5fd">AI & Computer Vision:</span> YOLOv8, ByteTrack, OpenCV, HuggingFace Transformers
 • <span style="color:#c4b5fd">DevOps & Tools:</span> Docker, Docker Compose, Git, GitHub Actions, NetBird VPN
         `);
-            break;
+        break;
 
-          case 'projects':
-            printLine(`
+      case 'projects':
+        printLine(`
 <span style="color:#915eff; font-weight:700">FEATURED PROJECTS:</span>
-1. <span style="color:#c4b5fd">CineBook:</span> Distributed seat reservation engine (Redis SET NX, Socket.io &lt;100ms sync, Docker Compose).
-2. <span style="color:#c4b5fd">AI CCTV Edge Worker:</span> Python/FastAPI worker reading RTSP sub-streams from NVR, scaling to 15+ cameras.
-3. <span style="color:#c4b5fd">Aahar ERP:</span> Next.js 15 manufacturing & distribution ERP with RBAC & automated ledger.
-4. <span style="color:#c4b5fd">Verif-Ai:</span> LLM hallucination detection using HuggingFace cross-encoder NLI models.
-5. <span style="color:#c4b5fd">WanderLust:</span> MVC full-stack rental platform with automated Render GitHub CI releases.
+1. <span style="color:#c4b5fd">Wearby:</span> Mobile-first boutique PWA (Next.js, TypeScript, MongoDB, NextAuth, Cloudinary, Zod + rate limiter).
+2. <span style="color:#c4b5fd">CineBook:</span> Distributed seat reservation engine (Redis SET NX, Socket.io &lt;100ms sync, Docker Compose).
+3. <span style="color:#c4b5fd">AI CCTV Edge Worker:</span> Python/FastAPI worker reading RTSP sub-streams from NVR, scaling to 15+ cameras.
+4. <span style="color:#c4b5fd">Aahar ERP:</span> Next.js 15 manufacturing & distribution ERP with RBAC & automated ledger.
+5. <span style="color:#c4b5fd">Verif-Ai:</span> LLM hallucination detection using HuggingFace cross-encoder NLI models.
+6. <span style="color:#c4b5fd">WanderLust:</span> MVC full-stack rental platform with automated Render GitHub CI releases.
         `);
-            break;
+        break;
 
-          case 'experience':
-            printLine(`
+      case 'experience':
+        printLine(`
 <span style="color:#915eff; font-weight:700">EXPERIENCE & INTERNSHIP:</span>
 • <span style="color:#c4b5fd">Full Stack Developer Intern (On-Site)</span> | AutoWhat (1st Sep 2026 – Present)
   - Next.js 15, TypeScript, MongoDB: Building Aahar manufacturing ERP with RBAC & payment flows.
   - Python/FastAPI: Built AI CCTV people-detection worker reading live RTSP feeds with YOLOv8 & ByteTrack.
   - Edge Architecture: On-premise sub-stream inference connected via private NetBird VPN.
         `);
-            break;
+        break;
 
-          case 'architecture':
-            printLine(`
+      case 'architecture':
+        printLine(`
 <span style="color:#915eff; font-weight:700">SYSTEM ARCHITECTURE HIGHLIGHTS:</span>
 • <span style="color:#34d399">Redis SET NX Atomic Locking:</span> Eliminates double-booking across 100+ concurrent requests with TTL auto-release.
 • <span style="color:#34d399">RTSP Sub-stream Edge Processing:</span> Processes low-bitrate 480p streams directly on-premise without saturating network bandwidth.
 • <span style="color:#34d399">NetBird VPN Mesh:</span> Encrypted WireGuard overlay tunnel eliminates open internet ports on IP cameras.
         `);
-            break;
+        break;
 
-          case 'contact':
-            printLine(`
+      case 'contact':
+        printLine(`
 <span style="color:#915eff; font-weight:700">CONTACT INFO:</span>
 • Email: <a href="mailto:sarveshwadkar33@gmail.com" style="color:#c4b5fd;text-decoration:underline;">sarveshwadkar33@gmail.com</a>
 • GitHub: <a href="https://github.com/Draken970" target="_blank" style="color:#c4b5fd;text-decoration:underline;">github.com/Draken970</a>
 • Location: Mumbai, Maharashtra, India
         `);
-            break;
+        break;
 
-          case 'resume':
-            printLine(`
+      case 'resume':
+        printLine(`
 <span style="color:#915eff; font-weight:700">RESUME & CREDENTIALS:</span>
-• <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" style="color:#ffffff; text-decoration:underline; font-weight:700;">Open Resume on Google Drive (PDF) ↗</a>
+• <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank" style="color:#ffffff; text-decoration:underline; font-weight:700;">Open Resume on Google Drive (PDF) ↗</a>
 • Education: Recent Graduate (Class of 2026) · SFIT Mumbai
 • Experience: On-Site Full Stack Developer Intern at AutoWhat (1st Sep 2026 – Present)
 • Certifications: Full-Stack Web Development (MERN) & Java DSA — Apna College
         `);
-            break;
+        break;
 
-          case 'clear':
-            terminalOutput.innerHTML = '';
-            return;
+      case 'clear':
+        terminalOutput.innerHTML = '';
+        return;
 
-          case 'exit':
-            closeTerminal();
-            return;
+      case 'exit':
+        closeTerminal();
+        return;
 
-          default:
-            printLine(`<span style="color:#f43f5e">Command not recognized: '${escapeHtml(cmd)}'. Type <span style="color:#915eff">'help'</span> for list of commands.</span>`);
-            break;
-        }
-
-        terminalOutput.scrollTop = terminalOutput.scrollHeight;
-      }
-
-      function printLine(html) {
-        const div = document.createElement('div');
-        div.style.marginBottom = '0.6rem';
-        div.innerHTML = html;
-        terminalOutput.appendChild(div);
-      }
-
-      function escapeHtml(str) {
-        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      }
+      default:
+        printLine(`<span style="color:#f43f5e">Command not recognized: '${escapeHtml(cmd)}'. Type <span style="color:#915eff">'help'</span> for list of commands.</span>`);
+        break;
     }
 
-    /* --------------------------------------------------------------------------
-       10. Copy to Clipboard
-       -------------------------------------------------------------------------- */
-    function initCopyButtons() {
-      const copyBtns = document.querySelectorAll('.btn-copy');
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
 
-      copyBtns.forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const textToCopy = btn.getAttribute('data-copy');
-          if (!textToCopy) return;
+  function printLine(html) {
+    const div = document.createElement('div');
+    div.style.marginBottom = '0.6rem';
+    div.innerHTML = html;
+    terminalOutput.appendChild(div);
+  }
 
-          try {
-            await navigator.clipboard.writeText(textToCopy);
-            showToast(`Copied to clipboard: ${textToCopy}`);
-            const originalText = btn.innerHTML;
-            btn.innerHTML = `✓ Copied`;
-            setTimeout(() => {
-              btn.innerHTML = originalText;
-            }, 2000);
-          } catch (err) {
-            showToast(`Copy failed. Please copy manually.`);
-          }
-        });
-      });
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Copy to Clipboard
+   -------------------------------------------------------------------------- */
+function initCopyButtons() {
+  const copyBtns = document.querySelectorAll('.btn-copy');
+
+  copyBtns.forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const textToCopy = btn.getAttribute('data-copy');
+      if (!textToCopy) return;
+
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        showToast(`Copied to clipboard: ${textToCopy}`);
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `✓ Copied`;
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+        }, 2000);
+      } catch (err) {
+        showToast(`Copy failed. Please copy manually.`);
+      }
+    });
+  });
+}
+
+function showToast(message) {
+  let container = document.querySelector('.toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>✨</span> <span>${message}</span>`;
+  container.appendChild(toast);
+
+  requestAnimationFrame(() => toast.classList.add('show'));
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+/* --------------------------------------------------------------------------
+   11. Contact Form Logic
+   -------------------------------------------------------------------------- */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('btn-contact-submit');
+  const statusBox = document.getElementById('form-status');
+  if (!form) return;
+
+  function showStatus(msg, type) {
+    if (!statusBox) return;
+    statusBox.textContent = msg;
+    statusBox.className = `form-status-box ${type}`;
+    statusBox.style.display = 'block';
+  }
+
+  function hideStatus() {
+    if (!statusBox) return;
+    statusBox.style.display = 'none';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('form-name');
+    const emailInput = document.getElementById('form-email');
+    const messageInput = document.getElementById('form-message');
+
+    const name = nameInput?.value.trim();
+    const email = emailInput?.value.trim();
+    const message = messageInput?.value.trim();
+
+    if (!name || !email || !message) {
+      showStatus('Please fill in all fields before sending.', 'error');
+      return;
     }
 
-    function showToast(message) {
-      let container = document.querySelector('.toast-container');
-      if (!container) {
-        container = document.createElement('div');
-        container.className = 'toast-container';
-        document.body.appendChild(container);
-      }
-
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.innerHTML = `<span>✨</span> <span>${message}</span>`;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => toast.classList.add('show'));
-
-      setTimeout(() => {
-        toast.classList.remove('show');
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    /* --------------------------------------------------------------------------
-       11. Contact Form Logic
-       -------------------------------------------------------------------------- */
-    function initContactForm() {
-      const form = document.getElementById('contact-form');
-      const submitBtn = document.getElementById('btn-contact-submit');
-      const statusBox = document.getElementById('form-status');
-      if (!form) return;
-
-      function showStatus(msg, type) {
-        if (!statusBox) return;
-        statusBox.textContent = msg;
-        statusBox.className = `form-status-box ${type}`;
-        statusBox.style.display = 'block';
-      }
-
-      function hideStatus() {
-        if (!statusBox) return;
-        statusBox.style.display = 'none';
-      }
-
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-
-        const nameInput = document.getElementById('form-name');
-        const emailInput = document.getElementById('form-email');
-        const messageInput = document.getElementById('form-message');
-
-        const name = nameInput?.value.trim();
-        const email = emailInput?.value.trim();
-        const message = messageInput?.value.trim();
-
-        if (!name || !email || !message) {
-          showStatus('Please fill in all fields before sending.', 'error');
-          return;
-        }
-
-        // Set Loading State
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.innerHTML = `
+    // Set Loading State
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
         <span>Sending Message...</span>
         <svg class="form-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
           <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor"></path>
         </svg>
       `;
-        }
-        hideStatus();
+    }
+    hideStatus();
 
-        try {
-          const response = await fetch('https://formsubmit.co/ajax/sarveshwadkar33@gmail.com', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify({
-              name: name,
-              email: email,
-              message: message,
-              _subject: `[Portfolio Direct Message] from ${name}`,
-              _captcha: 'false',
-              _template: 'table'
-            })
-          });
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sarveshwadkar33@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: `[Portfolio Direct Message] from ${name}`,
+          _captcha: 'false',
+          _template: 'table'
+        })
+      });
 
-          const result = await response.json().catch(() => ({}));
+      const result = await response.json().catch(() => ({}));
 
-          if (response.ok || result.success === 'true') {
-            showStatus('✓ Message sent successfully! Delivered straight to Sarvesh Wadkar\'s inbox.', 'success');
-            showToast('✓ Message sent directly to inbox!');
-            form.reset();
-          } else if (result.message && result.message.toLowerCase().includes('activation')) {
-            showStatus('✓ Activation Notice: FormSubmit sent a 1-click confirmation link to sarveshwadkar33@gmail.com. Once confirmed, all messages arrive automatically!', 'info');
-            showToast('Check email for 1-click activation!');
-            form.reset();
-          } else {
-            throw new Error(result.message || 'Direct delivery request failed');
-          }
-        } catch (err) {
-          console.warn('Direct delivery error, falling back to mailto:', err);
-          showStatus('Notice: Direct API unavailable. Opening default email client fallback...', 'error');
+      if (response.ok || result.success === 'true') {
+        showStatus('✓ Message sent successfully! Delivered straight to Sarvesh Wadkar\'s inbox.', 'success');
+        showToast('✓ Message sent directly to inbox!');
+        form.reset();
+      } else if (result.message && result.message.toLowerCase().includes('activation')) {
+        showStatus('✓ Activation Notice: FormSubmit sent a 1-click confirmation link to sarveshwadkar33@gmail.com. Once confirmed, all messages arrive automatically!', 'info');
+        showToast('Check email for 1-click activation!');
+        form.reset();
+      } else {
+        throw new Error(result.message || 'Direct delivery request failed');
+      }
+    } catch (err) {
+      console.warn('Direct delivery error, falling back to mailto:', err);
+      showStatus('Notice: Direct API unavailable. Opening default email client fallback...', 'error');
 
-          const mailtoUri = `mailto:sarveshwadkar33@gmail.com?subject=${encodeURIComponent(
-            `[Portfolio Inquiry] from ${name}`
-          )}&body=${encodeURIComponent(
-            `Hi Sarvesh,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nSent via 3D Portfolio`
-          )}`;
+      const mailtoUri = `mailto:sarveshwadkar33@gmail.com?subject=${encodeURIComponent(
+        `[Portfolio Inquiry] from ${name}`
+      )}&body=${encodeURIComponent(
+        `Hi Sarvesh,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nSent via 3D Portfolio`
+      )}`;
 
-          window.location.href = mailtoUri;
-          showToast('Opening default email client...');
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = `
+      window.location.href = mailtoUri;
+      showToast('Opening default email client...');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `
           <span>Send Message</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="22" y1="2" x2="11" y2="13"></line>
             <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
           </svg>
         `;
-          }
-        }
-      });
-    }
-
-    /* --------------------------------------------------------------------------
-       12. Resume Modal
-       -------------------------------------------------------------------------- */
-    function initResumeModal() {
-      const modalOverlay = document.getElementById('resume-modal');
-      const openBtns = document.querySelectorAll('.btn-resume-modal');
-      const closeBtn = document.getElementById('close-resume-modal');
-
-      if (!modalOverlay) return;
-
-      function openModal(e) {
-        if (e && e.preventDefault) e.preventDefault();
-        modalOverlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
       }
-
-      function closeModal() {
-        modalOverlay.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-
-      openBtns.forEach(btn => btn.addEventListener('click', openModal));
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
-      modalOverlay.addEventListener('click', (e) => {
-        if (e.target === modalOverlay) closeModal();
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
-          closeModal();
-        }
-      });
     }
+  });
+}
 
-    /* --------------------------------------------------------------------------
-       13. Smooth Scroll Helper
-       -------------------------------------------------------------------------- */
-    function initSmoothScroll() {
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          const targetId = this.getAttribute('href');
-          if (targetId === '#' || targetId === '') return;
+/* --------------------------------------------------------------------------
+   12. Resume Modal
+   -------------------------------------------------------------------------- */
+function initResumeModal() {
+  const modalOverlay = document.getElementById('resume-modal');
+  const openBtns = document.querySelectorAll('.btn-resume-modal');
+  const closeBtn = document.getElementById('close-resume-modal');
 
-          const targetEl = document.querySelector(targetId);
-          if (targetEl) {
-            e.preventDefault();
-            targetEl.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
-        });
-      });
+  if (!modalOverlay) return;
+
+  function openModal(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Resume links redirect directly to Google Drive; keep modal close handlers intact
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('open')) {
+      closeModal();
     }
+  });
+}
 
-    /* --------------------------------------------------------------------------
-       14. Engineering Impact Metrics Counter (Animated Roll-Up)
-       -------------------------------------------------------------------------- */
-    function initMetricsCounter() {
-      const metricCards = document.querySelectorAll('.metric-card');
-      if (!metricCards.length) return;
+/* --------------------------------------------------------------------------
+   13. Smooth Scroll Helper
+   -------------------------------------------------------------------------- */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#' || targetId === '') return;
 
-      function triggerCount(card) {
-        const numEl = card.querySelector('.metric-number');
-        if (numEl && !numEl.classList.contains('counted')) {
-          numEl.classList.add('counted');
-          animateCount(numEl);
-        }
-      }
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              triggerCount(entry.target);
-              obs.unobserve(entry.target);
-            }
+      if (targetEl) {
+        e.preventDefault();
+        if (window.__lenis) {
+          window.__lenis.scrollTo(targetEl, { offset: -40 });
+        } else {
+          targetEl.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
           });
-        }, { threshold: 0.05, rootMargin: '80px 0px 80px 0px' });
-
-        metricCards.forEach(card => observer.observe(card));
-      } else {
-        metricCards.forEach(card => triggerCount(card));
+        }
       }
+    });
+  });
+}
 
-      // Immediately trigger for cards already visible in viewport on page load
-      metricCards.forEach(card => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          triggerCount(card);
+/* --------------------------------------------------------------------------
+   14. Engineering Impact Metrics Counter (Animated Roll-Up)
+   -------------------------------------------------------------------------- */
+function initMetricsCounter() {
+  const metricCards = document.querySelectorAll('.metric-card');
+  if (!metricCards.length) return;
+
+  function triggerCount(card) {
+    const numEl = card.querySelector('.metric-number');
+    if (numEl && !numEl.classList.contains('counted')) {
+      numEl.classList.add('counted');
+      animateCount(numEl);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          triggerCount(entry.target);
+          obs.unobserve(entry.target);
         }
       });
+    }, { threshold: 0.05, rootMargin: '80px 0px 80px 0px' });
 
-      function animateCount(el) {
-        const target = parseFloat(el.getAttribute('data-target')) || 0;
-        const prefix = el.getAttribute('data-prefix') || '';
-        const suffix = el.getAttribute('data-suffix') || '';
-        const duration = 1600;
-        const startTime = performance.now();
-        const isDecimal = suffix.includes('.9%');
+    metricCards.forEach(card => observer.observe(card));
+  } else {
+    metricCards.forEach(card => triggerCount(card));
+  }
 
-        function update(now) {
-          const elapsed = now - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          const ease = 1 - Math.pow(1 - progress, 3);
-          const current = Math.floor(ease * target);
+  // Immediately trigger for cards already visible in viewport on page load
+  metricCards.forEach(card => {
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      triggerCount(card);
+    }
+  });
 
-          if (isDecimal) {
-            const decVal = (ease * 99.9).toFixed(1);
-            el.textContent = `${prefix}${decVal}%`;
-          } else {
-            el.textContent = `${prefix}${current}${suffix}`;
-          }
+  function animateCount(el) {
+    const target = parseFloat(el.getAttribute('data-target')) || 0;
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const duration = 1600;
+    const startTime = performance.now();
+    const isDecimal = suffix.includes('.9%');
 
-          if (progress < 1) {
-            requestAnimationFrame(update);
-          } else {
-            if (isDecimal) {
-              el.textContent = `${prefix}99.9%`;
-            } else {
-              el.textContent = `${prefix}${target}${suffix}`;
-            }
-            if (window.playPortfolioSFX) window.playPortfolioSFX('tick');
-          }
-        }
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = Math.floor(ease * target);
+
+      if (isDecimal) {
+        const decVal = (ease * 99.9).toFixed(1);
+        el.textContent = `${prefix}${decVal}%`;
+      } else {
+        el.textContent = `${prefix}${current}${suffix}`;
+      }
+
+      if (progress < 1) {
         requestAnimationFrame(update);
+      } else {
+        if (isDecimal) {
+          el.textContent = `${prefix}99.9%`;
+        } else {
+          el.textContent = `${prefix}${target}${suffix}`;
+        }
+        if (window.playPortfolioSFX) window.playPortfolioSFX('tick');
       }
     }
+    requestAnimationFrame(update);
+  }
+}
 
-    /* --------------------------------------------------------------------------
-       15. Architecture Case Study Deep Dive Modals
-       -------------------------------------------------------------------------- */
-    function initCaseStudyModal() {
-      const modal = document.getElementById('case-study-modal');
-      const titleEl = document.getElementById('case-study-title');
-      const bodyEl = document.getElementById('case-study-body');
-      const closeBtn = document.getElementById('close-case-study-modal');
-      const openBtns = document.querySelectorAll('.btn-case-study');
+/* --------------------------------------------------------------------------
+   15. Architecture Case Study Deep Dive Modals
+   -------------------------------------------------------------------------- */
+function initCaseStudyModal() {
+  const modal = document.getElementById('case-study-modal');
+  const titleEl = document.getElementById('case-study-title');
+  const bodyEl = document.getElementById('case-study-body');
+  const closeBtn = document.getElementById('close-case-study-modal');
+  const openBtns = document.querySelectorAll('.btn-case-study');
 
-      if (!modal || !titleEl || !bodyEl) return;
+  if (!modal || !titleEl || !bodyEl) return;
 
-      const studies = {
-        cinebook: {
-          title: 'CineBook — High-Concurrency Ticket Reservation Engine',
-          content: `
+  const studies = {
+    cinebook: {
+      title: 'CineBook — High-Concurrency Ticket Reservation Engine',
+      content: `
         <div class="case-study-metric-banner">
           🚀 <strong>Impact Summary:</strong> Zero double-bookings across 250 virtual user Artillery load tests · 48ms p95 lock acquisition latency · Sub-100ms multi-client WebSocket synchronization.
         </div>
@@ -1544,10 +1707,10 @@ io.emit('seat:locked', { seatId, userId });</pre>
           <li><strong>Containerization:</strong> Orchestrated with Docker Compose for seamless isolated deployments of Fastify, PostgreSQL, and Redis.</li>
         </ul>
       `
-        },
-        aicctv: {
-          title: 'AI CCTV Edge Worker — Sub-Stream YOLOv8 & ByteTrack Pipeline',
-          content: `
+    },
+    aicctv: {
+      title: 'AI CCTV Edge Worker — Sub-Stream YOLOv8 & ByteTrack Pipeline',
+      content: `
         <div class="case-study-metric-banner">
           🚀 <strong>Impact Summary:</strong> 54 FPS edge throughput · 18.4ms per-frame inference · 78.4% bandwidth reduction · Zero open router inbound ports via NetBird WireGuard mesh.
         </div>
@@ -1572,10 +1735,10 @@ io.emit('seat:locked', { seatId, userId });</pre>
           <li><strong>NetBird Mesh Tunnel:</strong> Operates entirely behind NAT/firewall without port forwarding or public static IPs, safeguarding the facility from intrusion.</li>
         </ul>
       `
-        },
-        aahar: {
-          title: 'Aahar ERP — Next.js 15 Multi-Tenant Distribution Platform',
-          content: `
+    },
+    aahar: {
+      title: 'Aahar ERP — Next.js 15 Multi-Tenant Distribution Platform',
+      content: `
         <div class="case-study-metric-banner">
           🚀 <strong>Impact Summary:</strong> 99.9% production reliability · Order dispatch time reduced from 4 hours to 12 minutes · Multi-tenant RBAC with automated double-entry ledger.
         </div>
@@ -1605,6 +1768,44 @@ if (result.matchedCount === 0) {
           <li><strong>Automated PDF Invoicing:</strong> Invoices and delivery manifests generated synchronously upon order confirmation.</li>
         </ul>
       `
+        },
+        verifai: {
+          title: 'Verif-Ai — LLM Hallucination Detection Engine',
+          content: `
+        <div class="case-study-metric-banner">
+          🚀 <strong>Impact Summary:</strong> Cross-examines LLM outputs against ground-truth source documents using HuggingFace Cross-Encoder NLI models.
+        </div>
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Verification Pipeline</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Splits generated answers into atomic claims and scores entailment vs. contradiction against retrieved reference passages via Streamlit and HuggingFace Transformers.
+        </p>
+      `
+        },
+        wanderlust: {
+          title: 'WanderLust — Full-Stack Property Rental Platform',
+          content: `
+        <div class="case-study-metric-banner">
+          🚀 <strong>Impact Summary:</strong> MVC Node.js/Express &amp; MongoDB platform with RESTful CRUD APIs, validation tests, and automated GitHub CI zero-downtime releases.
+        </div>
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Architecture &amp; CI/CD</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Structured MVC backend with schema validation, user review workflows, and automated GitHub Actions deployment checks targeting Render.
+        </p>
+      `
+        },
+        wearby: {
+          title: 'Wearby — Mobile-First Boutique PWA & Commerce Engine',
+          content: `
+        <div class="case-study-metric-banner">
+          🚀 <strong>Impact Summary:</strong> Mobile-first PWA with 3-role RBAC (shopper, owner, admin), size-wise stock, one-tap sales with private profit tracking, and WhatsApp enquiry inbox with Web Push alerts.
+        </div>
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Security &amp; Data Architecture</h4>
+        <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
+          <li><strong>Zod-Validated APIs &amp; Ownership Checks:</strong> Enforced strict request schemas and response whitelists across all MongoDB endpoints.</li>
+          <li><strong>Security Audit &amp; Rate Limiting:</strong> Patched unauthenticated routes discovered during a self-run security audit and added a distributed rate limiter.</li>
+          <li><strong>Media &amp; Auth:</strong> NextAuth session management paired with Cloudinary image optimization.</li>
+        </ul>
+      `
         }
       };
 
@@ -1615,187 +1816,667 @@ if (result.matchedCount === 0) {
         bodyEl.innerHTML = data.content;
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
+        if (window.__lenis) window.__lenis.stop();
         if (window.playPortfolioSFX) window.playPortfolioSFX('modal');
       }
 
       function closeStudy() {
         modal.classList.remove('open');
         document.body.style.overflow = '';
+        if (window.__lenis) window.__lenis.start();
       }
 
-      openBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const proj = btn.getAttribute('data-project');
-          openStudy(proj);
+  openBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const proj = btn.getAttribute('data-project');
+      openStudy(proj);
+    });
+  });
+
+      document.querySelectorAll('.editorial-project-card[data-project]').forEach(card => {
+        const mediaBox = card.querySelector('.project-img-wrapper');
+        if (mediaBox) {
+          mediaBox.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const proj = card.getAttribute('data-project');
+            if (card.getAttribute('data-has-video') === 'true' && window.__openProjectReel) {
+              window.__openProjectReel(proj);
+            } else if (proj) {
+              openStudy(proj);
+            }
+          });
+        }
+      });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeStudy);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeStudy();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeStudy();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   16. Background Ambient Music Player (Synthwave & Ambient Drone Fallback)
+   -------------------------------------------------------------------------- */
+function initBackgroundMusic() {
+  const toggleBtn = document.getElementById('bgm-toggle-btn');
+  const audioEl = document.getElementById('bgm-player');
+  let isPlaying = false;
+  let synthEngine = null;
+
+  if (!toggleBtn) return;
+
+  // Gentle, non-intrusive ambient background volume
+  if (audioEl) {
+    audioEl.volume = 0.35;
+  }
+
+  // Generative ambient drone fallback (Web Audio API)
+  function createAmbientDrone() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      const ctx = new AudioContextClass();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.01, ctx.currentTime);
+      masterGain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 2.5);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(450, ctx.currentTime);
+
+      // Warm ambient chord progression (Dm9)
+      const freqs = [146.83, 174.61, 220.00, 261.63, 329.63];
+      const oscs = freqs.map((f, i) => {
+        const osc = ctx.createOscillator();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(f, ctx.currentTime);
+        osc.connect(filter);
+        osc.start();
+        return osc;
+      });
+
+      filter.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      return {
+        stop: () => {
+          try {
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+            setTimeout(() => {
+              oscs.forEach(o => { try { o.stop(); } catch (e) { } });
+              try { ctx.close(); } catch (e) { }
+            }, 900);
+          } catch (e) { }
+        }
+      };
+    } catch (e) {
+      console.warn('Web Audio ambient fallback error:', e);
+      return null;
+    }
+  }
+
+  async function playMusic() {
+    isPlaying = true;
+    toggleBtn.classList.add('playing');
+    toggleBtn.setAttribute('title', 'Pause Background Music');
+    toggleBtn.setAttribute('aria-label', 'Pause Background Music');
+
+    if (audioEl) {
+      try {
+        await audioEl.play();
+        return;
+      } catch (err) {
+        console.warn('MP3 play interrupted or blocked, using ambient synth fallback:', err);
+      }
+    }
+
+    if (!synthEngine) {
+      synthEngine = createAmbientDrone();
+    }
+  }
+
+  function pauseMusic() {
+    isPlaying = false;
+    toggleBtn.classList.remove('playing');
+    toggleBtn.setAttribute('title', 'Play Background Music');
+    toggleBtn.setAttribute('aria-label', 'Play Background Music');
+
+    if (audioEl) {
+      try { audioEl.pause(); } catch (e) { }
+    }
+
+    if (synthEngine) {
+      synthEngine.stop();
+      synthEngine = null;
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    if (isPlaying) {
+      pauseMusic();
+    } else {
+      playMusic();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   17. Hero Animated Typewriter (Dynamic Roles)
+   -------------------------------------------------------------------------- */
+function initHeroTypewriter() {
+  const el = document.getElementById('hero-typewriter');
+  if (!el) return;
+
+  const roles = [
+    'Next.js 15 & TypeScript Apps',
+    'Real-Time Redis & Socket.io Systems',
+    'YOLOv8 Edge Computer Vision',
+    'Distributed Backend Platforms'
+  ];
+
+  let roleIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  let typeSpeed = 75;
+
+  function typeTick() {
+    const current = roles[roleIdx];
+
+    if (isDeleting) {
+      el.textContent = current.substring(0, charIdx - 1);
+      charIdx--;
+      typeSpeed = 35;
+    } else {
+      el.textContent = current.substring(0, charIdx + 1);
+      charIdx++;
+      typeSpeed = 75;
+    }
+
+    if (!isDeleting && charIdx === current.length) {
+      typeSpeed = 1900;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      roleIdx = (roleIdx + 1) % roles.length;
+      typeSpeed = 400;
+    }
+
+    setTimeout(typeTick, typeSpeed);
+  }
+
+  typeTick();
+}
+
+/* --------------------------------------------------------------------------
+   18. Custom Lag Ring Cursor (Desktop Fine Pointer)
+   -------------------------------------------------------------------------- */
+function initCustomCursor() {
+  const cursor = document.getElementById('custom-cursor');
+  if (!cursor || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  const labelEl = cursor.querySelector('.cursor-label');
+  let targetX = -100;
+  let targetY = -100;
+  let curX = -100;
+  let curY = -100;
+
+  window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!cursor.classList.contains('visible')) {
+          cursor.classList.add('visible');
+        }
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        cursor.classList.remove('visible');
+      });
+
+      document.querySelectorAll('[data-cursor]').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          const text = el.getAttribute('data-cursor') || 'View';
+          if (labelEl) labelEl.textContent = text;
+          cursor.classList.add('has-label');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursor.classList.remove('has-label');
         });
       });
 
-      if (closeBtn) closeBtn.addEventListener('click', closeStudy);
-
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeStudy();
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('open')) closeStudy();
-      });
+      function tickCursor() {
+        curX += (targetX - curX) * 0.18;
+        curY += (targetY - curY) * 0.18;
+        cursor.style.left = `${curX}px`;
+        cursor.style.top = `${curY}px`;
+        requestAnimationFrame(tickCursor);
+      }
+      requestAnimationFrame(tickCursor);
     }
 
     /* --------------------------------------------------------------------------
-       16. Background Ambient Music Player (Synthwave & Ambient Drone Fallback)
+       19. Magnetic Accent Button
        -------------------------------------------------------------------------- */
-    function initBackgroundMusic() {
-      const toggleBtn = document.getElementById('bgm-toggle-btn');
-      const audioEl = document.getElementById('bgm-player');
-      let isPlaying = false;
-      let synthEngine = null;
+    function initMagneticButton() {
+      const btn = document.getElementById('magnetic-cta');
+      if (!btn) return;
 
-      if (!toggleBtn) return;
-
-      // Gentle, non-intrusive ambient background volume
-      if (audioEl) {
-        audioEl.volume = 0.35;
-      }
-
-      // Generative ambient drone fallback (Web Audio API)
-      function createAmbientDrone() {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return null;
-          const ctx = new AudioContextClass();
-          if (ctx.state === 'suspended') ctx.resume();
-
-          const masterGain = ctx.createGain();
-          masterGain.gain.setValueAtTime(0.01, ctx.currentTime);
-          masterGain.gain.exponentialRampToValueAtTime(0.07, ctx.currentTime + 2.5);
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(450, ctx.currentTime);
-
-          // Warm ambient chord progression (Dm9)
-          const freqs = [146.83, 174.61, 220.00, 261.63, 329.63];
-          const oscs = freqs.map((f, i) => {
-            const osc = ctx.createOscillator();
-            osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(f, ctx.currentTime);
-            osc.connect(filter);
-            osc.start();
-            return osc;
-          });
-
-          filter.connect(masterGain);
-          masterGain.connect(ctx.destination);
-
-          return {
-            stop: () => {
-              try {
-                masterGain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
-                setTimeout(() => {
-                  oscs.forEach(o => { try { o.stop(); } catch (e) { } });
-                  try { ctx.close(); } catch (e) { }
-                }, 900);
-              } catch (e) { }
-            }
-          };
-        } catch (e) {
-          console.warn('Web Audio ambient fallback error:', e);
-          return null;
-        }
-      }
-
-      async function playMusic() {
-        isPlaying = true;
-        toggleBtn.classList.add('playing');
-        toggleBtn.setAttribute('title', 'Pause Background Music');
-        toggleBtn.setAttribute('aria-label', 'Pause Background Music');
-
-        if (audioEl) {
-          try {
-            await audioEl.play();
-            return;
-          } catch (err) {
-            console.warn('MP3 play interrupted or blocked, using ambient synth fallback:', err);
-          }
-        }
-
-        if (!synthEngine) {
-          synthEngine = createAmbientDrone();
-        }
-      }
-
-      function pauseMusic() {
-        isPlaying = false;
-        toggleBtn.classList.remove('playing');
-        toggleBtn.setAttribute('title', 'Play Background Music');
-        toggleBtn.setAttribute('aria-label', 'Play Background Music');
-
-        if (audioEl) {
-          try { audioEl.pause(); } catch (e) { }
-        }
-
-        if (synthEngine) {
-          synthEngine.stop();
-          synthEngine = null;
-        }
-      }
-
-      toggleBtn.addEventListener('click', () => {
-        if (isPlaying) {
-          pauseMusic();
+      btn.addEventListener('click', (e) => {
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('form-name');
+        if (!form) return;
+        e.preventDefault();
+        if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
+          window.__lenis.scrollTo(form, { offset: -100 });
         } else {
-          playMusic();
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        setTimeout(() => {
+          if (nameInput) nameInput.focus({ preventScroll: true });
+        }, 450);
+      });
+
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.28}px, ${y * 0.28}px)`;
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
       });
     }
 
     /* --------------------------------------------------------------------------
-       17. Hero Animated Typewriter (Dynamic Roles)
+       20. Live IST Clock in Footer
        -------------------------------------------------------------------------- */
-    function initHeroTypewriter() {
-      const el = document.getElementById('hero-typewriter');
+    function initISTClock() {
+      const el = document.getElementById('ist-clock');
       if (!el) return;
 
-      const roles = [
-        'Next.js 15 & TypeScript Apps',
-        'Real-Time Redis & Socket.io Systems',
-        'YOLOv8 Edge Computer Vision',
-        'Distributed Backend Platforms'
-      ];
-
-      let roleIdx = 0;
-      let charIdx = 0;
-      let isDeleting = false;
-      let typeSpeed = 75;
-
-      function typeTick() {
-        const current = roles[roleIdx];
-
-        if (isDeleting) {
-          el.textContent = current.substring(0, charIdx - 1);
-          charIdx--;
-          typeSpeed = 35;
-        } else {
-          el.textContent = current.substring(0, charIdx + 1);
-          charIdx++;
-          typeSpeed = 75;
+      function updateClock() {
+        try {
+          const now = new Date();
+          const formatted = now.toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          el.textContent = `${formatted} IST`;
+        } catch (e) {
+          el.textContent = 'IST (UTC+5:30)';
         }
-
-        if (!isDeleting && charIdx === current.length) {
-          typeSpeed = 1900;
-          isDeleting = true;
-        } else if (isDeleting && charIdx === 0) {
-          isDeleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          typeSpeed = 400;
-        }
-
-        setTimeout(typeTick, typeSpeed);
       }
 
-      typeTick();
+      updateClock();
+      setInterval(updateClock, 1000);
     }
+
+    /* --------------------------------------------------------------------------
+       21. Lenis Smooth Scroll, GSAP Horizontal Gallery, Split-Text & Word Reveal
+       -------------------------------------------------------------------------- */
+    function initLenisAndMotion() {
+      // 1. Scroll-linked Intro Word Highlighting
+      const introEl = document.getElementById('intro-scroll-text');
+      let introWords = [];
+      if (introEl) {
+        const rawWords = introEl.textContent.trim().split(/\s+/);
+        introEl.innerHTML = rawWords.map(w => `<span class="reveal-word">${w}</span>`).join(' ');
+        introWords = Array.from(introEl.querySelectorAll('.reveal-word'));
+      }
+
+      function updateIntroWords() {
+        if (!introEl || !introWords.length) return;
+        const rect = introEl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.min(1, Math.max(0, (vh * 0.82 - rect.top) / (rect.height + vh * 0.38)));
+        const litCount = Math.floor(progress * introWords.length);
+        introWords.forEach((word, idx) => {
+          if (idx <= litCount) word.classList.add('lit');
+          else word.classList.remove('lit');
+        });
+      }
+
+      window.addEventListener('scroll', updateIntroWords, { passive: true });
+      updateIntroWords();
+
+      // 2. Staggered Split-Text Reveal on Headlines
+      const splitHeadlines = document.querySelectorAll('.split-text-reveal');
+      splitHeadlines.forEach(el => {
+        const nodes = Array.from(el.childNodes);
+        const frag = document.createDocumentFragment();
+        let wordIdx = 0;
+
+        nodes.forEach(node => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const parts = node.textContent.split(/(\s+)/);
+            parts.forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const wrap = document.createElement('span');
+                wrap.className = 'split-word';
+                const inner = document.createElement('span');
+                inner.className = 'split-word-inner';
+                inner.style.transitionDelay = `${wordIdx * 45}ms`;
+                inner.textContent = part;
+                wrap.appendChild(inner);
+                frag.appendChild(wrap);
+                wordIdx++;
+              }
+            });
+          } else if (node.nodeType === Node.ELEMENT_NODE) {
+            const wrap = document.createElement('span');
+            wrap.className = 'split-word';
+            const inner = node.cloneNode(true);
+            inner.classList.add('split-word-inner');
+            inner.style.transitionDelay = `${wordIdx * 45}ms`;
+            wrap.appendChild(inner);
+            frag.appendChild(wrap);
+            wordIdx++;
+          }
+        });
+
+        el.innerHTML = '';
+        el.appendChild(frag);
+        el.classList.add('split-text-pending');
+      });
+
+      if ('IntersectionObserver' in window) {
+        const splitObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('split-text-pending');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        splitHeadlines.forEach(el => splitObs.observe(el));
+
+        // Scroll reveal for paper timeline items
+        const timelineItems = document.querySelectorAll('.scroll-reveal-item');
+        const tlObs = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        timelineItems.forEach(item => tlObs.observe(item));
+      } else {
+        splitHeadlines.forEach(el => el.classList.remove('split-text-pending'));
+        document.querySelectorAll('.scroll-reveal-item').forEach(el => el.classList.add('revealed'));
+      }
+
+      // 3. Lenis Smooth Scroll
+      if (typeof window.Lenis === 'function') {
+        const lenis = new window.Lenis({
+          duration: 1.1,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true
+        });
+        window.__lenis = lenis;
+
+        if (window.gsap && window.ScrollTrigger) {
+          lenis.on('scroll', window.ScrollTrigger.update);
+          window.gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+          });
+          window.gsap.ticker.lagSmoothing(0);
+        } else {
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // 4. 3-second hover video preview on the 3 video project cards (handled in initReelsViewer)
+    }
+
+/* --------------------------------------------------------------------------
+   22. 9:16 Project Reels Viewer (Vertical Snap Feed + Lazy-Load + Auto-Play)
+   -------------------------------------------------------------------------- */
+function initReelsViewer() {
+  const modal = document.getElementById('reels-modal');
+  const feed = document.getElementById('reels-feed');
+  const openHeroBtn = document.getElementById('open-reels-btn');
+  const closeBtn = document.getElementById('close-reels-modal');
+  const muteBtn = document.getElementById('reels-mute-btn');
+  const counterEl = document.getElementById('reels-counter');
+  const prevBtn = document.getElementById('reels-prev-btn');
+  const nextBtn = document.getElementById('reels-next-btn');
+  const deepDiveTopBtn = document.getElementById('reels-deep-dive-top');
+
+  if (!modal || !feed) return;
+
+  const slides = Array.from(feed.querySelectorAll('.reel-slide'));
+  let isMuted = true;
+  let activeIndex = 0;
+
+  function updateCounter(idx) {
+    activeIndex = idx;
+    if (counterEl) {
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
+    }
+  }
+
+  function pauseAllVideos() {
+    slides.forEach((slide) => {
+      const video = slide.querySelector('video');
+      if (video) video.pause();
+    });
+  }
+
+  function openReels(projectKey) {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (window.__lenis) window.__lenis.stop();
+
+    let targetIdx = 0;
+    if (projectKey) {
+      const found = slides.findIndex((s) => s.getAttribute('data-project') === projectKey);
+      if (found >= 0) targetIdx = found;
+    }
+
+    updateCounter(targetIdx);
+    const targetSlide = slides[targetIdx];
+    if (targetSlide) {
+      targetSlide.scrollIntoView({ behavior: 'instant' });
+      activateSlide(targetSlide);
+    }
+  }
+
+  window.__openProjectReel = openReels;
+
+  // 3-second hover preview loop on project cards
+  document.querySelectorAll('.editorial-project-card').forEach((card) => {
+    const previewVideo = card.querySelector('.card-preview-video');
+    if (!previewVideo) return;
+
+    previewVideo.addEventListener('timeupdate', () => {
+      if (previewVideo.currentTime >= 3) {
+        previewVideo.currentTime = 0;
+      }
+    });
+
+    card.addEventListener('mouseenter', () => {
+      if (!previewVideo.src && previewVideo.dataset.src) {
+        previewVideo.src = previewVideo.dataset.src;
+      }
+      previewVideo.currentTime = 0;
+      previewVideo.play().then(() => {
+        card.classList.add('is-previewing');
+      }).catch(() => {});
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.classList.remove('is-previewing');
+      previewVideo.pause();
+      previewVideo.currentTime = 0;
+    });
+  });
+
+  function closeReels() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    pauseAllVideos();
+    if (window.__lenis) window.__lenis.start();
+  }
+
+  function activateSlide(slide) {
+    const video = slide.querySelector('video');
+    if (!video) return;
+
+    if (!video.src && video.dataset.src) {
+      video.src = video.dataset.src;
+    }
+    video.muted = isMuted;
+    slide.classList.remove('paused');
+    video.play().catch(() => {});
+  }
+
+  // Handle missing local .mp4 gracefully by showing poster + helper badge
+  slides.forEach((slide) => {
+    const video = slide.querySelector('video');
+    if (!video) return;
+
+    video.addEventListener('error', () => {
+      slide.classList.add('no-video');
+    });
+
+    video.addEventListener('loadeddata', () => {
+      slide.classList.remove('no-video');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target.querySelector('video');
+        if (!video) return;
+
+        if (entry.isIntersecting && modal.classList.contains('open')) {
+          const idx = slides.indexOf(entry.target);
+          if (idx >= 0) updateCounter(idx);
+          activateSlide(entry.target);
+        } else {
+          video.pause();
+        }
+      });
+    }, { root: feed, threshold: 0.65 });
+
+    slides.forEach((slide) => observer.observe(slide));
+  }
+
+  // Tap video to pause/play
+  feed.addEventListener('click', (e) => {
+    const video = e.target.closest('.reel-video');
+    if (!video) return;
+    const slide = video.closest('.reel-slide');
+    if (slide?.classList.contains('no-video')) return;
+
+    if (video.paused) {
+      video.play().catch(() => {});
+      slide?.classList.remove('paused');
+    } else {
+      video.pause();
+      slide?.classList.add('paused');
+    }
+  });
+
+  // Mute / Unmute toggle
+  if (muteBtn) {
+    muteBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      slides.forEach((s) => {
+        const v = s.querySelector('video');
+        if (v) v.muted = isMuted;
+      });
+      muteBtn.textContent = isMuted ? '🔇 Muted' : '🔊 Sound On';
+    });
+  }
+
+  // Open triggers
+  if (openHeroBtn) {
+    openHeroBtn.addEventListener('click', () => openReels());
+  }
+
+  document.querySelectorAll('.btn-reel-trigger').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openReels(btn.getAttribute('data-reel'));
+    });
+  });
+
+  // Jump from Reel straight to Architecture Case Study Modal
+  if (deepDiveTopBtn) {
+    deepDiveTopBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const activeSlide = slides[activeIndex];
+      const proj = activeSlide?.getAttribute('data-project');
+      closeReels();
+      const triggerBtn = document.querySelector(`.btn-case-study[data-project="${proj}"]`);
+      if (triggerBtn) triggerBtn.click();
+    });
+  }
+
+  feed.querySelectorAll('.reel-deep-dive-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const proj = btn.getAttribute('data-project');
+      closeReels();
+      const triggerBtn = document.querySelector(`.btn-case-study[data-project="${proj}"]`);
+      if (triggerBtn) triggerBtn.click();
+    });
+  });
+
+  // Prev / Next arrows
+  function scrollToIndex(idx) {
+    const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[clamped]?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => scrollToIndex(activeIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => scrollToIndex(activeIndex + 1));
+
+  if (closeBtn) closeBtn.addEventListener('click', closeReels);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeReels();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeReels();
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      scrollToIndex(activeIndex + 1);
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      scrollToIndex(activeIndex - 1);
+    }
+  });
+}
+
+
 
 
 

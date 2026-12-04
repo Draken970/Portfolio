@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  
+
   <!-- SEO & Social Meta -->
   <title>Sarvesh Wadkar | Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
-  <meta name="keywords" content="Sarvesh Wadkar, Full-Stack Developer, Next.js, Node.js, AI, 3D Portfolio, YOLOv8, FastAPI, Redis, Socket.io, Computer Vision, SFIT Mumbai">
+  <meta name="description"
+    content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
+  <meta name="keywords"
+    content="Sarvesh Wadkar, Full-Stack Developer, Next.js, Node.js, AI, 3D Portfolio, YOLOv8, FastAPI, Redis, Socket.io, Computer Vision, SFIT Mumbai">
   <meta name="author" content="Sarvesh Wadkar">
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://draken970.github.io/">
   <meta property="og:title" content="Sarvesh Wadkar | Full-Stack Developer">
-  <meta property="og:description" content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
+  <meta property="og:description"
+    content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
   <meta property="og:image" content="assets/images/sarvesh.jpg">
   <meta property="og:site_name" content="Sarvesh Wadkar Portfolio">
   <meta property="og:locale" content="en_US">
@@ -23,13 +27,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://draken970.github.io/">
   <meta name="twitter:title" content="Sarvesh Wadkar | Full-Stack Developer">
-  <meta name="twitter:description" content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
+  <meta name="twitter:description"
+    content="Portfolio of Sarvesh Wadkar — Full-Stack Developer specializing in Next.js 15, Node.js, Redis atomic locks, real-time WebSockets, and edge AI computer vision.">
   <meta name="twitter:image" content="assets/images/sarvesh.jpg">
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter (800 Display), Instrument Serif (Italic Emphasis), JetBrains Mono (Labels & Indexes) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Devicon Tech Stack Brand Logos -->
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -39,10 +46,9 @@
 
   <!-- Zero-flicker Theme Detection & Application (Default strictly to Dark Theme) -->
   <script>
-    (function() {
+    (function () {
       try {
         var savedTheme = localStorage.getItem('portfolio-theme');
-        // Only switch to light theme if the user explicitly chose it previously
         var theme = savedTheme === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
@@ -51,32 +57,38 @@
     })();
   </script>
 </head>
+
 <body>
+
+  <!-- Custom Lag Ring Cursor (Desktop Fine Pointer) -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="cursor-label"></span>
+  </div>
 
   <!-- Fullscreen 3D Background Starfield Canvas -->
   <canvas id="stars-canvas"></canvas>
 
   <!-- ======================================================================
-       Header & Navigation
+       1. Floating Centered Pill Navigation
        ====================================================================== -->
-  <header class="navbar">
-    <div class="container nav-container">
+  <header class="navbar" id="top-navbar">
+    <div class="nav-pill-inner">
       <a href="#hero" class="nav-brand" aria-label="Sarvesh Wadkar Home">
         <div class="brand-icon-box">S</div>
-        <div class="brand-text">Sarvesh <span class="brand-subtext">| Portfolio</span></div>
+        <div class="brand-text">Sarvesh</div>
       </a>
 
       <nav class="nav-links" id="main-nav-links" aria-label="Main Navigation">
-        <a href="#experience" class="nav-link">Work</a>
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Capabilities</a>
+        <a href="#experience" class="nav-link">Experience</a>
         <a href="#architecture" class="nav-link">Architecture</a>
         <a href="#contact" class="nav-link">Contact</a>
         <div class="nav-mobile-extras">
           <button id="theme-toggle-mobile-btn" class="btn-theme-mobile" title="Switch Theme" aria-label="Toggle Theme">
             <span class="theme-mobile-icons">
-              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="5"></circle>
                 <line x1="12" y1="1" x2="12" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -87,7 +99,8 @@
                 <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
               </svg>
-              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
             </span>
@@ -96,32 +109,21 @@
           <button class="btn-terminal-mobile" title="Open Interactive CLI Terminal">
             <span>&gt;_</span> Open CLI Terminal
           </button>
-          <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-resume-mobile">
+          <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer" class="btn-resume-mobile">
             <span>View Full Resume (PDF)</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
           </a>
         </div>
       </nav>
 
       <div class="nav-actions">
-        <button id="theme-toggle-btn" class="btn-theme-toggle" title="Switch Theme" aria-label="Toggle Theme">
-          <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button id="bgm-toggle-btn" class="btn-bgm-toggle" title="Play / Pause Background Music" aria-label="Toggle Background Music">
-          <svg class="music-note-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button id="bgm-toggle-btn" class="btn-bgm-toggle" title="Play / Pause Background Music"
+          aria-label="Toggle Background Music">
+          <svg class="music-note-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
             <circle cx="18" cy="16" r="3"></circle>
@@ -133,15 +135,39 @@
             <span class="eq-bar bar-4"></span>
           </span>
         </button>
+
         <button class="btn-terminal-toggle" title="Open Interactive CLI Terminal" aria-label="Open Terminal">
-          <span class="cli-icon">&gt;_</span><span class="cli-text"> CLI</span>
+          <span class="cli-icon">&gt;_</span>
         </button>
-        <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-resume" title="View Resume (Google Drive)" aria-label="View Resume">
-          <span class="resume-text">Resume</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-        </a>
+
+        <button id="theme-toggle-btn" class="btn-theme-toggle" title="Switch Theme" aria-label="Toggle Theme">
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="nav-cta-pill">Let's talk</a>
+
         <button class="mobile-menu-toggle" aria-label="Toggle Navigation Menu">
-          <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line class="line-1" x1="3" y1="6" x2="21" y2="6"></line><line class="line-2" x1="3" y1="12" x2="21" y2="12"></line><line class="line-3" x1="3" y1="18" x2="21" y2="18"></line></svg>
+          <svg class="hamburger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <line class="line-1" x1="3" y1="6" x2="21" y2="6"></line>
+            <line class="line-2" x1="3" y1="12" x2="21" y2="12"></line>
+            <line class="line-3" x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
@@ -149,497 +175,663 @@
   <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
 
   <!-- ======================================================================
-       Hero Section (Signature Violet Dot + Line + 3D Interactive Canvas)
+       2. Hero Section (Editorial Big-Type Split + 3D Cyber Core + Metrics)
        ====================================================================== -->
   <section id="hero" class="hero-section">
     <div class="container">
-      <div class="hero-main-layout">
-        
-        <!-- Violet Dot & Vertical Line Indicator -->
-        <div class="hero-indicator-column">
-          <div class="hero-indicator-dot"></div>
-          <div class="hero-indicator-line"></div>
-        </div>
-
-        <!-- Hero Content Grid: Text on Left + 3D Holographic Anime Avatar on Right -->
-        <div class="hero-content-split">
-          
-          <div class="hero-text-content">
-            <!-- Animated Status Pill -->
-            <div class="hero-status-pill">
-              <span class="status-pulse-dot"></span>
-              <span>Open to Full-Stack &amp; AI Roles (2026)</span>
-            </div>
-
-            <h1 class="hero-title">
-              Hi, I'm <span class="name-highlight">Sarvesh</span>
-            </h1>
-            <p class="hero-role-title">Full-Stack Developer</p>
-
-            <!-- Animated Typewriter Role -->
-            <div class="hero-typewriter-box">
-              <span class="typewriter-prompt">&gt;</span>
-              <span class="typewriter-prefix">I build </span>
-              <span id="hero-typewriter" class="typewriter-dynamic"></span>
-              <span class="typewriter-cursor">|</span>
-            </div>
-
-            <p class="hero-subtitle">
-              Production Next.js platforms, real-time systems and edge AI pipelines, built end to end.
-            </p>
-
-            <div class="hero-cta-buttons">
-              <a href="#projects" class="btn-hero-primary">
-                <span>View Projects</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-              </a>
-              <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-hero-secondary btn-resume-modal" title="View Full Resume (PDF)">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                <span>Resume</span>
-              </a>
-              <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="btn-hero-secondary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-                <span>GitHub</span>
-              </a>
-            </div>
+      <div class="hero-content-split">
+        <div class="hero-text-content">
+          <div class="hero-eyebrow-row">
+            <span class="mono-label">SARVESH WADKAR · FULL-STACK DEVELOPER</span>
           </div>
 
-          <!-- 3D Interactive Cyber Core Stage (Side-by-side with Hero Text) -->
-          <div class="hero-3d-stage">
-            <canvas id="hero-3d-canvas"></canvas>
-            <div class="hero-3d-hint">
-              <span class="hint-dot"></span>
-              <span>Interactive 3D Core · Drag or Move Mouse to Rotate</span>
-            </div>
+          <h1 class="hero-title split-text-reveal">
+            Building <em class="serif-italic accent-text">resilient</em> systems &amp; edge AI.
+          </h1>
+
+          <!-- Animated Typewriter Role -->
+          <div class="hero-typewriter-box">
+            <span class="typewriter-prompt">&gt;</span>
+            <span class="typewriter-prefix">I build </span>
+            <span id="hero-typewriter" class="typewriter-dynamic"></span>
+            <span class="typewriter-cursor">|</span>
           </div>
 
+          <p class="hero-subtitle">
+            Production Next.js platforms, real-time systems and edge AI pipelines, built end to end.
+          </p>
+
+          <div class="hero-cta-buttons">
+            <a href="#projects" class="btn-hero-primary" data-cursor="Explore">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+              rel="noopener noreferrer" class="btn-hero-secondary btn-resume-modal" title="View Full Resume (PDF)"
+              data-cursor="Open">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <span>Resume</span>
+            </a>
+            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="btn-hero-secondary"
+              data-cursor="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
         </div>
 
+        <!-- Existing 3D Interactive Cyber Core Stage -->
+        <div class="hero-3d-stage">
+          <canvas id="hero-3d-canvas"></canvas>
+          <div class="hero-3d-hint">
+            <span class="hint-dot"></span>
+            <span>Interactive 3D Core · Drag to Rotate</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Mouse Scroll Indicator Pill -->
-      <div class="hero-scroll-indicator">
-        <a href="#experience" class="scroll-pill" aria-label="Scroll to Work section">
-          <div class="scroll-dot"></div>
-        </a>
+      <!-- Live Status Line & Metrics Strip -->
+      <div class="hero-bottom-bar">
+        <div class="hero-status-pill">
+          <span class="status-pulse-dot"></span>
+          <span>Open to full-stack roles · Mumbai</span>
+        </div>
+        <span class="mono-dim">SFIT CLASS OF 2026 · ON-SITE @ AUTOWHAT</span>
       </div>
-    </div>
-  </section>
 
-  <!-- ======================================================================
-       Engineering Impact Metrics Strip (Real Scale Numbers)
-       ====================================================================== -->
-  <section class="metrics-strip-wrapper">
-    <div class="container">
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-number" data-target="15" data-suffix="+">15+</div>
-          <div class="metric-label">RTSP Edge Streams</div>
-          <div class="metric-sub">Multi-camera YOLOv8 & ByteTrack tracking via NetBird VPN</div>
-        </div>
+      <div class="metrics-strip-wrapper">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-number" data-target="15" data-suffix="+">15+</div>
+            <div class="metric-label">RTSP Edge Streams</div>
+            <div class="metric-sub">Multi-camera YOLOv8 &amp; ByteTrack via NetBird VPN</div>
+          </div>
 
-        <div class="metric-card">
-          <div class="metric-number" data-target="100" data-prefix="<" data-suffix="ms">&lt;100ms</div>
-          <div class="metric-label">Real-Time Sync Latency</div>
-          <div class="metric-sub">Socket.io WebSocket cluster with Redis Pub/Sub events</div>
-        </div>
+          <div class="metric-card">
+            <div class="metric-number" data-target="100" data-prefix="<" data-suffix="ms">&lt;100ms</div>
+            <div class="metric-label">Real-Time Sync Latency</div>
+            <div class="metric-sub">Socket.io WebSocket cluster with Redis Pub/Sub</div>
+          </div>
 
-        <div class="metric-card">
-          <div class="metric-number" data-target="100" data-suffix="%">100%</div>
-          <div class="metric-label">Race-Condition Prevention</div>
-          <div class="metric-sub">Atomic Redis SET NX distributed locks with TTL auto-expiry</div>
-        </div>
+          <div class="metric-card">
+            <div class="metric-number" data-target="100" data-suffix="%">100%</div>
+            <div class="metric-label">Race-Condition Prevention</div>
+            <div class="metric-sub">Atomic Redis SET NX locks with TTL auto-expiry</div>
+          </div>
 
-        <div class="metric-card">
-          <div class="metric-number" data-target="99" data-suffix=".9%">99.9%</div>
-          <div class="metric-label">Production ERP Reliability</div>
-          <div class="metric-sub">Next.js 15 enterprise distribution & automated ledger</div>
+          <div class="metric-card">
+            <div class="metric-number" data-target="99" data-suffix=".9%">99.9%</div>
+            <div class="metric-label">Production ERP Reliability</div>
+            <div class="metric-sub">Next.js 15 enterprise ledger &amp; RBAC workflows</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Work Experience Section (Exact Alternating Central Timeline from Video)
+       3. Intro Statement (Scroll-Linked Word Highlighting + Profile Spotlight)
        ====================================================================== -->
-  <section id="experience" class="section-wrapper">
+  <section id="about" class="section-wrapper intro-statement-section">
     <div class="container">
-      <p class="section-subtext">What I have done so far</p>
-      <h2 class="section-headtext">Work Experience<span class="purple-dot">.</span></h2>
-
-      <div class="experience-timeline-section">
-        <div class="vertical-timeline">
-          
-          <!-- Entry 1: AutoWhat Internship (Left) -->
-          <div class="timeline-entry left">
-            <!-- Glowing Center Icon Node -->
-            <div class="timeline-node-icon green" title="AutoWhat Internship">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-            </div>
-
-            <!-- Content Card -->
-            <div class="timeline-content-card">
-              <span class="timeline-date-tag">1st Sep 2026 – Present · On-Site</span>
-              <h3 class="timeline-job-title">Full Stack Developer Intern</h3>
-              <div class="timeline-company-name"><strong>AutoWhat</strong> · Mumbai (On-Site)</div>
-
-              <div class="timeline-bullet-list">
-                <div class="timeline-bullet-item">
-                  <strong>Aahar ERP Platform:</strong> Building an enterprise manufacturing &amp; distribution ERP using <strong>Next.js 15</strong> and <strong>MongoDB</strong> with granular role-based access control (RBAC), multi-warehouse stock management, and automated invoicing &amp; payment flows.
-                </div>
-                <div class="timeline-bullet-item">
-                  <strong>AI CCTV Detection System:</strong> Developed a Python/FastAPI worker that reads real-time RTSP streams from the building's NVR, detects humans with <strong>YOLOv8</strong>, and tracks them with <strong>ByteTrack</strong>, engineered to scale across 15+ concurrent cameras.
-                </div>
-                <div class="timeline-bullet-item">
-                  <strong>Edge Architecture:</strong> Deployed inference next to the NVR on low-resolution sub-streams, with secure remote telemetry over a private <strong>NetBird WireGuard VPN</strong> instead of exposing internal camera ports to the open internet.
-                </div>
-              </div>
-
-              <div class="timeline-tech-chips">
-                <span class="timeline-chip">Next.js 15</span>
-                <span class="timeline-chip">TypeScript</span>
-                <span class="timeline-chip">MongoDB</span>
-                <span class="timeline-chip">Python</span>
-                <span class="timeline-chip">FastAPI</span>
-                <span class="timeline-chip">YOLOv8</span>
-                <span class="timeline-chip">ByteTrack</span>
-                <span class="timeline-chip">NetBird VPN</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Entry 2: SFIT Engineering Degree (Right) -->
-          <div class="timeline-entry right">
-            <!-- Glowing Center Icon Node -->
-            <div class="timeline-node-icon cyan" title="SFIT Mumbai">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path></svg>
-            </div>
-
-            <!-- Content Card -->
-            <div class="timeline-content-card">
-              <span class="timeline-date-tag">Class of 2026</span>
-              <h3 class="timeline-job-title">Recent Graduate</h3>
-              <div class="timeline-company-name"><strong>St. Francis Institute of Technology (SFIT)</strong> · Mumbai, India</div>
-
-              <div class="timeline-bullet-list">
-                <div class="timeline-bullet-item">
-                  Mastered core computer science and engineering coursework: <strong>Data Structures &amp; Algorithms</strong>, Computer Networks, Database Management Systems, Signal &amp; Image Processing, and Embedded Operating Systems.
-                </div>
-                <div class="timeline-bullet-item">
-                  Designed real-time distributed software architectures and microservice concurrency pipelines applied to production engineering problems.
-                </div>
-              </div>
-
-              <div class="timeline-tech-chips">
-                <span class="timeline-chip">DSA</span>
-                <span class="timeline-chip">Networking</span>
-                <span class="timeline-chip">DBMS</span>
-                <span class="timeline-chip">Signal Processing</span>
-                <span class="timeline-chip">Java</span>
-                <span class="timeline-chip">C++</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Entry 3: Certifications & Foundations (Left) -->
-          <div class="timeline-entry left">
-            <!-- Glowing Center Icon Node -->
-            <div class="timeline-node-icon" title="Certifications">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
-            </div>
-
-            <!-- Content Card -->
-            <div class="timeline-content-card">
-              <span class="timeline-date-tag">2020 – 2024</span>
-              <h3 class="timeline-job-title">Engineering Certifications &amp; Academics</h3>
-              <div class="timeline-company-name"><strong>Apna College &amp; Board Examinations</strong></div>
-
-              <div class="timeline-bullet-list">
-                <div class="timeline-bullet-item">
-                  <strong>Full-Stack Web Development (MERN):</strong> Certified in React.js, Node.js, Express, and MongoDB platform development.
-                </div>
-                <div class="timeline-bullet-item">
-                  <strong>Java with Data Structures &amp; Algorithms:</strong> Intensive training in algorithmic complexity, graph traversal, and tree data structures.
-                </div>
-                <div class="timeline-bullet-item">
-                  <strong>Higher Secondary Certificate (HSC - 2022):</strong> Nirmala Memorial Foundation.
-                </div>
-                <div class="timeline-bullet-item">
-                  <strong>Secondary School Certificate (SSC - 2020):</strong> Parmanand Jethanand Pancholia High School.
-                </div>
-              </div>
-
-              <div class="timeline-tech-chips">
-                <span class="timeline-chip">MERN Stack</span>
-                <span class="timeline-chip">Java DSA</span>
-                <span class="timeline-chip">HSC 2022</span>
-                <span class="timeline-chip">SSC 2020</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
+      <div class="section-header-editorial">
+        <span class="section-index">00 / INTRODUCTION</span>
       </div>
-    </div>
-  </section>
 
-  <!-- ======================================================================
-       Featured Projects Section (3D Tilt Cards with Floating GitHub Badge)
-       ====================================================================== -->
-  <section id="projects" class="section-wrapper">
-    <div class="container">
-      <p class="section-subtext">My Work</p>
-      <h2 class="section-headtext">Projects<span class="purple-dot">.</span></h2>
-      <p class="section-desc">
-        Following projects showcase my skills and experience through real-world examples of my work. Each project is briefly described with links to code repositories and live architecture flows.
+      <p class="intro-statement-text" id="intro-scroll-text">
+        Most systems break when real traffic hits—two users click the same seat, or fifteen camera feeds flood a
+        network. At AutoWhat and in my own builds, I engineer the parts that don't flinch: Next.js 15 platforms,
+        sub-100ms Redis locks, and YOLOv8 vision running right at the edge.
       </p>
 
-      <!-- Filter Controls -->
-      <div class="projects-filter-bar">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="realtime">Real-Time &amp; Backend</button>
-        <button class="filter-btn" data-filter="ai-cv">AI &amp; Computer Vision</button>
-        <button class="filter-btn" data-filter="erp">Full-Stack ERP</button>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="projects-grid">
-        
-        <!-- Project 1: CineBook -->
-        <div class="project-3d-card" data-category="realtime">
-          <div class="project-img-wrapper">
-            <img src="assets/images/cinebook.jpg" alt="CineBook Project">
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="project-github-badge" title="View Source on GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-
-          <h3 class="project-title">CineBook</h3>
-          <p class="project-description">
-            High-concurrency ticket reservation engine. Architected Redis SET NX atomic locking to eliminate double-booking across 100+ concurrent users with TTL auto-expiry and sub-100ms WebSocket synchronization.
-          </p>
-
-          <div class="project-hashtags">
-            <span class="hashtag blue">#nodejs</span>
-            <span class="hashtag green">#redis</span>
-            <span class="hashtag pink">#socketio</span>
-            <span class="hashtag purple">#postgresql</span>
-            <span class="hashtag amber">#docker</span>
-          </div>
-
-          <button class="btn-case-study" data-project="cinebook">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            <span>Architecture Deep Dive</span>
-          </button>
-        </div>
-
-        <!-- Project 2: AI CCTV Edge Worker -->
-        <div class="project-3d-card" data-category="ai-cv">
-          <div class="project-img-wrapper">
-            <img src="assets/images/cctv_ai.jpg" alt="AI CCTV Worker Project">
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="project-github-badge" title="View Source on GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-
-          <h3 class="project-title">AI CCTV Edge Worker</h3>
-          <p class="project-description">
-            Production computer vision pipeline reading RTSP feeds directly from building NVR, detecting humans with YOLOv8 and tracking with ByteTrack across 15+ camera streams via private NetBird VPN mesh.
-          </p>
-
-          <div class="project-hashtags">
-            <span class="hashtag green">#python</span>
-            <span class="hashtag blue">#fastapi</span>
-            <span class="hashtag pink">#yolov8</span>
-            <span class="hashtag purple">#bytetrack</span>
-            <span class="hashtag amber">#netbirdvpn</span>
-          </div>
-
-          <button class="btn-case-study" data-project="aicctv">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            <span>Architecture Deep Dive</span>
-          </button>
-        </div>
-
-        <!-- Project 3: Aahar ERP -->
-        <div class="project-3d-card" data-category="erp">
-          <div class="project-img-wrapper">
-            <img src="assets/images/aahar_erp.jpg" alt="Aahar ERP Project">
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="project-github-badge" title="View Source on GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-
-          <h3 class="project-title">Aahar ERP</h3>
-          <p class="project-description">
-            Enterprise manufacturing &amp; distribution platform engineered with Next.js 15, handling multi-tenant RBAC permissions, multi-warehouse stock management, automated invoicing, and payments.
-          </p>
-
-          <div class="project-hashtags">
-            <span class="hashtag blue">#nextjs15</span>
-            <span class="hashtag green">#mongodb</span>
-            <span class="hashtag purple">#typescript</span>
-            <span class="hashtag amber">#rbac</span>
-          </div>
-
-          <button class="btn-case-study" data-project="aahar">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            <span>Architecture Deep Dive</span>
-          </button>
-        </div>
-
-        <!-- Project 4: Verif-Ai -->
-        <div class="project-3d-card" data-category="ai-cv">
-          <div class="project-img-wrapper" style="background: linear-gradient(135deg, #181818, #050505); display: flex; align-items: center; justify-content: center;">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: #a78bfa; font-weight: 700;">Verif-Ai</div>
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="project-github-badge" title="View Source on GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-
-          <h3 class="project-title">Verif-Ai</h3>
-          <p class="project-description">
-            LLM hallucination detector that cross-examines AI generated answers against ground-truth source documents using HuggingFace cross-encoder natural language inference (NLI) models.
-          </p>
-
-          <div class="project-hashtags">
-            <span class="hashtag green">#python</span>
-            <span class="hashtag purple">#huggingface</span>
-            <span class="hashtag blue">#cross-encoder</span>
-            <span class="hashtag pink">#streamlit</span>
+      <div class="about-compact-strip">
+        <div class="about-mini-profile">
+          <img src="assets/images/sarvesh.jpg?v=2" alt="Sarvesh Wadkar — Full-Stack Developer" class="about-mini-avatar"
+            loading="eager">
+          <div>
+            <div class="about-mini-name">Sarvesh Wadkar</div>
+            <div class="about-mini-role">Full-Stack Developer · Mumbai, India</div>
           </div>
         </div>
 
-        <!-- Project 5: WanderLust -->
-        <div class="project-3d-card" data-category="realtime erp">
-          <div class="project-img-wrapper" style="background: linear-gradient(135deg, #181818, #050505); display: flex; align-items: center; justify-content: center;">
-            <div style="font-family: var(--font-mono); font-size: 1.8rem; color: #34d399; font-weight: 700;">WanderLust</div>
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="project-github-badge" title="View Source on GitHub">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
+        <div class="about-highlights-inline">
+          <div class="about-highlight-pill">
+            <span class="highlight-dot"></span>
+            <span><strong>Education:</strong> SFIT, Mumbai (Class of 2026)</span>
           </div>
-
-          <h3 class="project-title">WanderLust</h3>
-          <p class="project-description">
-            Full-stack MVC property rental platform with RESTful APIs, full CRUD for listings &amp; reviews, API validation tests, and automated GitHub CI zero-downtime releases on Render.
-          </p>
-
-          <div class="project-hashtags">
-            <span class="hashtag green">#nodejs</span>
-            <span class="hashtag blue">#express</span>
-            <span class="hashtag pink">#mongodb</span>
-            <span class="hashtag amber">#github-ci</span>
+          <div class="about-highlight-pill">
+            <span class="highlight-dot"></span>
+            <span><strong>Current Role:</strong> Full Stack Intern @ AutoWhat</span>
           </div>
         </div>
 
+        <div class="about-actions-row">
+          <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer" class="btn-about-resume btn-resume-modal">
+            <span>Resume PDF</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Technical Skills Matrix Section
+       4. Projects Section (Centered Swipeable Split-Card Deck + Reels Modal)
+       ====================================================================== -->
+  <section id="projects" class="section-wrapper projects-horizontal-section">
+    <div class="container projects-header-container">
+      <div class="projects-top-row">
+        <div>
+          <span class="section-index">01 / PROJECTS</span>
+          <h2 class="section-headtext split-text-reveal">
+            Selected <em class="serif-italic accent-text">Builds</em>
+          </h2>
+        </div>
+
+        <!-- Filter Controls + Reels CTA -->
+        <div class="projects-controls-right">
+          <div class="projects-filter-row">
+            <div class="projects-filter-bar">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="realtime">Real-Time</button>
+              <button class="filter-btn" data-filter="ai-cv">AI &amp; Vision</button>
+              <button class="filter-btn" data-filter="erp">Full-Stack ERP</button>
+            </div>
+            <button id="open-reels-btn" class="btn-watch-reels" data-cursor="Watch">
+              <span class="reels-play-dot">▶</span>
+              <span>Watch Reels (3)</span>
+            </button>
+          </div>
+          <span class="projects-scroll-hint" aria-hidden="true">Swipe card or use arrows ← →</span>
+        </div>
+      </div>
+
+      <!-- Centered Swipeable Split-Card Deck -->
+      <div class="projects-deck-stage">
+        <button id="projects-prev-btn" class="deck-nav-arrow" aria-label="Previous project" title="Previous Project">←</button>
+
+        <div class="projects-deck-viewport" id="projects-pin-wrapper">
+          <div class="projects-deck-track" id="projects-horizontal-track">
+
+            <!-- Project 01: Wearby (Video Explainer) -->
+            <article class="project-3d-card editorial-project-card tint-3 is-active-card" data-category="erp realtime"
+              data-project="wearby" data-has-video="true" data-cursor="Watch">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">01 / 06</span>
+                  <div class="project-card-actions-top">
+                    <span class="live-prod-badge">● Live in Production</span>
+                    <span class="video-badge-tag">▶ Video Explainer</span>
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">Wearby</h3>
+                <p class="project-description">
+                  Mobile-first boutique PWA uniting shopper storefront discovery with owner inventory &amp; sales ops—featuring
+                  3-role RBAC, size-wise stock, one-tap profit tracking, WhatsApp enquiry inbox with Web Push alerts, and Zod-validated APIs.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#nextjs</span>
+                  <span class="hashtag">#typescript</span>
+                  <span class="hashtag">#mongodb</span>
+                  <span class="hashtag">#nextauth</span>
+                  <span class="hashtag">#cloudinary</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="wearby">
+                    <span>Architecture Deep Dive</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                  <button class="btn-reel-trigger" data-reel="wearby" title="Watch 9:16 Project Reel"
+                    onclick="event.stopPropagation()">▶ Watch Video</button>
+                </div>
+              </div>
+              <div class="project-img-wrapper project-video-preview-box">
+                <video class="card-preview-video" data-src="assets/videos/wearby-reel.mp4"
+                  poster="assets/images/covers/wearby-cover.jpg" muted playsinline preload="none"></video>
+                <img class="card-cover-img" src="assets/images/covers/wearby-cover.jpg"
+                  alt="Wearby Mobile-First Boutique PWA">
+                <div class="video-play-orb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                  </svg>
+                </div>
+                <div class="card-preview-badge">
+                  <span class="preview-pill-idle">▶ Hover / Tap to Play</span>
+                  <span class="preview-pill-hover">▶ 3s Preview · Click for Full</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 02: CineBook (Video Explainer) -->
+            <article class="project-3d-card editorial-project-card tint-1" data-category="realtime"
+              data-project="cinebook" data-has-video="true" data-cursor="Watch">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">02 / 06</span>
+                  <div class="project-card-actions-top">
+                    <span class="live-prod-badge">● Live in Production</span>
+                    <span class="video-badge-tag">▶ Video Explainer</span>
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">CineBook</h3>
+                <p class="project-description">
+                  High-concurrency seat reservation engine eliminating double-bookings via Redis SET NX atomic locks (30s TTL)
+                  and PostgreSQL constraints—tested at 250 virtual users with 48ms p95 lock latency and sub-100ms Socket.io sync.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#nodejs</span>
+                  <span class="hashtag">#redis</span>
+                  <span class="hashtag">#socketio</span>
+                  <span class="hashtag">#postgresql</span>
+                  <span class="hashtag">#docker</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="cinebook">
+                    <span>Architecture Deep Dive</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                  <button class="btn-reel-trigger" data-reel="cinebook" title="Watch 9:16 Project Reel"
+                    onclick="event.stopPropagation()">▶ Watch Video</button>
+                </div>
+              </div>
+              <div class="project-img-wrapper project-video-preview-box">
+                <video class="card-preview-video" data-src="assets/videos/cinebook-reel.mp4"
+                  poster="assets/images/covers/cinebook-cover.jpg" muted playsinline preload="none"></video>
+                <img class="card-cover-img" src="assets/images/covers/cinebook-cover.jpg"
+                  alt="CineBook Ticket Reservation Engine">
+                <div class="video-play-orb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                  </svg>
+                </div>
+                <div class="card-preview-badge">
+                  <span class="preview-pill-idle">▶ Hover / Tap to Play</span>
+                  <span class="preview-pill-hover">▶ 3s Preview · Click for Full</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 03: AI CCTV Edge Worker (Video Explainer) -->
+            <article class="project-3d-card editorial-project-card tint-2" data-category="ai-cv"
+              data-project="aicctv" data-has-video="true" data-cursor="Watch">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">03 / 06</span>
+                  <div class="project-card-actions-top">
+                    <span class="live-prod-badge">● Live in Production</span>
+                    <span class="video-badge-tag">▶ Video Explainer</span>
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">AI CCTV Edge Worker</h3>
+                <p class="project-description">
+                  Currently running live on-site alongside a physical NVR—ingesting 15+ RTSP sub-streams through FP16 YOLOv8 &amp;
+                  ByteTrack at 54 FPS (78.4% bandwidth saved) over a zero-trust NetBird WireGuard mesh with zero open ports.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#python</span>
+                  <span class="hashtag">#fastapi</span>
+                  <span class="hashtag">#yolov8</span>
+                  <span class="hashtag">#bytetrack</span>
+                  <span class="hashtag">#netbirdvpn</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="aicctv">
+                    <span>Architecture Deep Dive</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                  <button class="btn-reel-trigger" data-reel="aicctv" title="Watch 9:16 Project Reel"
+                    onclick="event.stopPropagation()">▶ Watch Video</button>
+                </div>
+              </div>
+              <div class="project-img-wrapper project-video-preview-box">
+                <video class="card-preview-video" data-src="assets/videos/aicctv-reel.mp4"
+                  poster="assets/images/covers/aicctv-cover.jpg" muted playsinline preload="none"></video>
+                <img class="card-cover-img" src="assets/images/covers/aicctv-cover.jpg"
+                  alt="AI CCTV Edge Worker Pipeline">
+                <div class="video-play-orb" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                  </svg>
+                </div>
+                <div class="card-preview-badge">
+                  <span class="preview-pill-idle">▶ Hover / Tap to Play</span>
+                  <span class="preview-pill-hover">▶ 3s Preview · Click for Full</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 04: Aahar ERP (Static Cover) -->
+            <article class="project-3d-card editorial-project-card tint-3" data-category="erp" data-project="aahar"
+              data-cursor="View">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">04 / 06</span>
+                  <div class="project-card-actions-top">
+                    <span class="live-prod-badge">● Live in Production</span>
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">Aahar ERP</h3>
+                <p class="project-description">
+                  Actively used in real-world manufacturing &amp; distribution operations—Next.js 15 Server Actions with atomic
+                  MongoDB inventory guards, multi-warehouse RBAC, automated PDF invoicing, cutting dispatch from 4 hrs to 12 mins.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#nextjs15</span>
+                  <span class="hashtag">#mongodb</span>
+                  <span class="hashtag">#typescript</span>
+                  <span class="hashtag">#rbac</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="aahar">
+                    <span>Architecture Deep Dive</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="project-img-wrapper">
+                <img class="card-cover-img" src="assets/images/covers/aahar-cover.jpg"
+                  alt="Aahar ERP Next.js 15 Platform">
+              </div>
+            </article>
+
+            <!-- Project 05: Verif-Ai (Static Cover) -->
+            <article class="project-3d-card editorial-project-card tint-4" data-category="ai-cv" data-project="verifai"
+              data-cursor="View">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">05 / 06</span>
+                  <div class="project-card-actions-top">
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">Verif-Ai</h3>
+                <p class="project-description">
+                  LLM hallucination detector that breaks AI-generated responses into atomic claims and scores entailment vs.
+                  contradiction against ground-truth documents using HuggingFace cross-encoder NLI models.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#python</span>
+                  <span class="hashtag">#huggingface</span>
+                  <span class="hashtag">#cross-encoder</span>
+                  <span class="hashtag">#streamlit</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="verifai">
+                    <span>View Details</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="project-img-wrapper">
+                <img class="card-cover-img" src="assets/images/covers/verifai-cover.jpg"
+                  alt="Verif-Ai LLM Hallucination Detector">
+              </div>
+            </article>
+
+            <!-- Project 06: WanderLust (Static Cover) -->
+            <article class="project-3d-card editorial-project-card tint-5" data-category="realtime erp"
+              data-project="wanderlust" data-cursor="View">
+              <div class="project-card-body">
+                <div class="project-card-top">
+                  <span class="project-index-num">06 / 06</span>
+                  <div class="project-card-actions-top">
+                    <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+                      class="project-github-badge" title="View Source on GitHub" onclick="event.stopPropagation()">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                          d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+                <h3 class="project-title">WanderLust</h3>
+                <p class="project-description">
+                  Full-stack MVC property rental platform featuring RESTful CRUD APIs, user reviews, schema validation tests,
+                  and automated GitHub Actions CI pipelines for zero-downtime releases.
+                </p>
+                <div class="project-hashtags">
+                  <span class="hashtag">#nodejs</span>
+                  <span class="hashtag">#express</span>
+                  <span class="hashtag">#mongodb</span>
+                  <span class="hashtag">#github-ci</span>
+                </div>
+                <div class="project-card-cta-row">
+                  <button class="btn-case-study" data-project="wanderlust">
+                    <span>View Details</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="project-img-wrapper">
+                <img class="card-cover-img" src="assets/images/covers/wanderlust-cover.jpg"
+                  alt="WanderLust Full-Stack Rental Platform">
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <button id="projects-next-btn" class="deck-nav-arrow" aria-label="Next project" title="Next Project">→</button>
+      </div>
+
+      <div class="projects-deck-footer">
+        <div class="projects-switcher-strip" id="projects-switcher-strip" aria-label="Jump to project"></div>
+        <div class="projects-dots" id="projects-dots" aria-label="Project slides"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       5. Capabilities (2x3 Bento Grid of Tiles)
        ====================================================================== -->
   <section id="skills" class="section-wrapper">
     <div class="container">
-      <p class="section-subtext">Technical Expertise</p>
-      <h2 class="section-headtext">Skills &amp; Tooling<span class="purple-dot">.</span></h2>
+      <div class="section-header-editorial">
+        <span class="section-index">02 / CAPABILITIES</span>
+        <h2 class="section-headtext split-text-reveal">
+          Engineering <em class="serif-italic accent-text">Stack</em>
+        </h2>
+      </div>
 
-      <div class="skills-grid">
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+      <div class="bento-capabilities-grid">
+        <!-- Tile 1: Backend & Real-Time (5 cols) -->
+        <div class="bento-tile bento-span-5">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
             </div>
-            <h3 class="skill-cat-title">Languages</h3>
+            <span class="bento-num">01</span>
           </div>
-          <div class="skill-chips-list">
-            <span class="skill-pill featured"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
-            <span class="skill-pill featured"><i class="devicon-javascript-plain colored"></i> JavaScript</span>
-            <span class="skill-pill featured"><i class="devicon-python-plain colored"></i> Python 3</span>
-            <span class="skill-pill"><i class="devicon-java-plain colored"></i> Java</span>
-            <span class="skill-pill"><i class="devicon-azuresqldatabase-plain colored"></i> SQL</span>
-            <span class="skill-pill"><i class="devicon-html5-plain colored"></i> HTML5 &amp; CSS3</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            </div>
-            <h3 class="skill-cat-title">Frontend Frameworks</h3>
-          </div>
-          <div class="skill-chips-list">
-            <span class="skill-pill featured"><i class="devicon-nextjs-plain"></i> Next.js 15 (App Router)</span>
-            <span class="skill-pill featured"><i class="devicon-react-original colored"></i> React.js</span>
-            <span class="skill-pill"><i class="devicon-threejs-original"></i> Three.js 3D</span>
-            <span class="skill-pill"><i class="devicon-streamlit-plain colored"></i> Streamlit</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Server Actions</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Responsive Design</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            </div>
-            <h3 class="skill-cat-title">Backend &amp; Real-Time</h3>
-          </div>
+          <h3 class="bento-title">Backend &amp; Real-Time</h3>
+          <p class="bento-desc">Atomic distributed locks, sub-100ms WebSocket clusters, and ACID-compliant data stores.
+          </p>
           <div class="skill-chips-list">
             <span class="skill-pill featured"><i class="devicon-nodejs-plain colored"></i> Node.js</span>
-            <span class="skill-pill featured"><i class="devicon-express-original"></i> Express.js</span>
-            <span class="skill-pill featured"><i class="devicon-socketio-original"></i> Socket.io (WebSockets)</span>
-            <span class="skill-pill featured"><i class="devicon-fastapi-plain colored"></i> FastAPI (Python)</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg> RESTful APIs</span>
-          </div>
-        </div>
-
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-            </div>
-            <h3 class="skill-cat-title">Databases &amp; Caching</h3>
-          </div>
-          <div class="skill-chips-list">
-            <span class="skill-pill featured"><i class="devicon-mongodb-plain colored"></i> MongoDB (Mongoose)</span>
-            <span class="skill-pill featured"><i class="devicon-redis-plain colored"></i> Redis (Atomic Locks &amp; TTL)</span>
+            <span class="skill-pill featured"><i class="devicon-redis-plain colored"></i> Redis SET NX</span>
+            <span class="skill-pill featured"><i class="devicon-socketio-original"></i> Socket.io</span>
             <span class="skill-pill"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span>
-            <span class="skill-pill"><i class="devicon-mysql-plain colored"></i> MySQL</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Compound Indexing</span>
+            <span class="skill-pill"><i class="devicon-mongodb-plain colored"></i> MongoDB</span>
+            <span class="skill-pill"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
           </div>
         </div>
 
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10h-10V2z"></path></svg>
+        <!-- Tile 2: Computer Vision (4 cols) -->
+        <div class="bento-tile bento-span-4">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12h3M19 12h3M12 2v3M12 19v3" />
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2" />
+              </svg>
             </div>
-            <h3 class="skill-cat-title">AI &amp; Computer Vision</h3>
+            <span class="bento-num">02</span>
           </div>
+          <h3 class="bento-title">Computer Vision</h3>
+          <p class="bento-desc">Real-time multi-camera human detection and persistent ID tracking on edge hardware.</p>
           <div class="skill-chips-list">
-            <span class="skill-pill featured"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3M19 12h3M12 2v3M12 19v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg> YOLOv8</span>
-            <span class="skill-pill featured"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg> ByteTrack Tracking</span>
+            <span class="skill-pill featured">YOLOv8</span>
+            <span class="skill-pill featured">ByteTrack</span>
             <span class="skill-pill featured"><i class="devicon-opencv-plain colored"></i> OpenCV</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> RTSP Sub-streams</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> HuggingFace Transformers</span>
+            <span class="skill-pill"><i class="devicon-python-plain colored"></i> Python 3</span>
           </div>
         </div>
 
-        <div class="skill-category-card">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        <!-- Tile 3: Hardware Integration (3 cols) -->
+        <div class="bento-tile bento-span-3">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 7l-7 5 7 5V7z" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
             </div>
-            <h3 class="skill-cat-title">DevOps &amp; Infrastructure</h3>
+            <span class="bento-num">03</span>
           </div>
+          <h3 class="bento-title">Hardware Integration</h3>
+          <p class="bento-desc">On-premise NVR RTSP sub-streams and zero-trust WireGuard tunnels.</p>
           <div class="skill-chips-list">
-            <span class="skill-pill featured"><i class="devicon-docker-plain colored"></i> Docker &amp; Compose</span>
-            <span class="skill-pill featured"><i class="devicon-git-plain colored"></i> Git &amp; GitHub</span>
-            <span class="skill-pill"><i class="devicon-githubactions-plain colored"></i> GitHub Actions CI/CD</span>
-            <span class="skill-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> NetBird WireGuard Mesh</span>
-            <span class="skill-pill"><i class="devicon-postman-plain colored"></i> Postman</span>
+            <span class="skill-pill">RTSP 15+ Feeds</span>
+            <span class="skill-pill">NetBird VPN</span>
+            <span class="skill-pill">Edge NVR</span>
+          </div>
+        </div>
+
+        <!-- Tile 4: DevOps & Infrastructure (3 cols) -->
+        <div class="bento-tile bento-span-3">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                </path>
+              </svg>
+            </div>
+            <span class="bento-num">04</span>
+          </div>
+          <h3 class="bento-title">DevOps</h3>
+          <p class="bento-desc">Containerized services and zero-downtime CI/CD pipelines.</p>
+          <div class="skill-chips-list">
+            <span class="skill-pill featured"><i class="devicon-docker-plain colored"></i> Docker Compose</span>
+            <span class="skill-pill"><i class="devicon-vercel-original"></i> Vercel</span>
+            <span class="skill-pill"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</span>
+            <span class="skill-pill"><i class="devicon-git-plain colored"></i> Git</span>
+          </div>
+        </div>
+
+        <!-- Tile 5: Frontend & 3D (4 cols) -->
+        <div class="bento-tile bento-span-4">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <span class="bento-num">05</span>
+          </div>
+          <h3 class="bento-title">Frontend &amp; 3D</h3>
+          <p class="bento-desc">App Router SSR, Server Actions, and interactive WebGL/Canvas graphics.</p>
+          <div class="skill-chips-list">
+            <span class="skill-pill featured"><i class="devicon-nextjs-plain"></i> Next.js 15</span>
+            <span class="skill-pill featured"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
+            <span class="skill-pill"><i class="devicon-react-original colored"></i> React</span>
+            <span class="skill-pill">NextAuth &amp; Zod</span>
+            <span class="skill-pill"><i class="devicon-threejs-original"></i> Three.js</span>
+          </div>
+        </div>
+
+        <!-- Tile 6: AI Tooling (5 cols) -->
+        <div class="bento-tile bento-span-5">
+          <div class="bento-tile-header">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <span class="bento-num">06</span>
+          </div>
+          <h3 class="bento-title">AI Tooling &amp; Verification</h3>
+          <p class="bento-desc">Cross-encoder NLI hallucination checks, automated inference workers, and interactive ML
+            dashboards.</p>
+          <div class="skill-chips-list">
+            <span class="skill-pill featured">HuggingFace Transformers</span>
+            <span class="skill-pill featured">Cross-Encoder NLI</span>
+            <span class="skill-pill"><i class="devicon-streamlit-plain colored"></i> Streamlit</span>
+            <span class="skill-pill"><i class="devicon-java-plain colored"></i> Java DSA</span>
+            <span class="skill-pill"><i class="devicon-azuresqldatabase-plain colored"></i> SQL</span>
           </div>
         </div>
       </div>
@@ -648,26 +840,31 @@
       <div class="github-activity-strip">
         <div class="github-profile-left">
           <div style="display: flex; align-items: center; gap: 0.85rem;">
-            <img src="https://github.com/Draken970.png" alt="Sarvesh Wadkar" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--accent-purple);">
+            <img src="https://github.com/Draken970.png" alt="Sarvesh Wadkar"
+              style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--accent);">
             <div>
-              <div style="font-weight: 700; color: #fff; font-size: 1.05rem;">@Draken970 on GitHub</div>
-              <div style="font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">Engineering Repositories &amp; Open Source Contributions</div>
+              <div style="font-weight: 700; color: var(--text-white); font-size: 1.05rem;">@Draken970 on GitHub</div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary); font-family: var(--font-mono);">Engineering
+                Repositories &amp; Open Source</div>
             </div>
           </div>
           <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
-            Continuous commits across distributed systems, edge AI vision pipelines, and production Next.js enterprise microservices.
+            Continuous commits across distributed systems, edge AI vision pipelines, and production Next.js enterprise
+            microservices.
           </div>
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; margin-top: 0.25rem;">
-            <span style="color: #34d399;">● Public Repos: 15+</span>
-            <span style="color: #c4b5fd;">● Production Deploys: Active</span>
-            <span style="color: #60a5fa;">● Architecture: Microservices &amp; Edge</span>
+          <div
+            style="display: flex; gap: 1rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; margin-top: 0.25rem;">
+            <span style="color: var(--accent);">● Public Repos: 15+</span>
+            <span style="color: var(--text-white);">● Production Deploys: Active</span>
+            <span style="color: var(--text-secondary);">● Microservices &amp; Edge</span>
           </div>
         </div>
 
         <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+          <div
+            style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
             <span>Core Language Breakdown</span>
-            <span style="color: #fff; font-weight: 700;">Active Codebase</span>
+            <span style="color: var(--text-white); font-weight: 700;">Active Codebase</span>
           </div>
           <div class="github-lang-bar">
             <div class="lang-segment ts" title="TypeScript 44%"></div>
@@ -676,14 +873,22 @@
             <div class="lang-segment other" title="SQL / Docker / Shell 8%"></div>
           </div>
           <div class="lang-legend">
-            <div class="legend-item"><span class="legend-dot" style="background: #3178c6;"></span><span>TypeScript 44%</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #3572A5;"></span><span>Python 32%</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #f1e05a;"></span><span>JavaScript 16%</span></div>
-            <div class="legend-item"><span class="legend-dot" style="background: #915eff;"></span><span>Other 8%</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #3178c6;"></span><span>TypeScript
+                44%</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #3572A5;"></span><span>Python
+                32%</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: #f1e05a;"></span><span>JavaScript
+                16%</span></div>
+            <div class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span><span>Other
+                8%</span></div>
           </div>
           <div style="margin-top: 1.25rem;">
-            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" class="btn-copy btn-github-explore" style="display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-family: var(--font-mono); font-size: 0.775rem; border: 1px solid var(--border-subtle); padding: 0.5rem 0.95rem; border-radius: 6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer"
+              class="btn-copy btn-github-explore">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
               <span>Explore All Repositories @Draken970 →</span>
             </a>
           </div>
@@ -693,170 +898,130 @@
   </section>
 
   <!-- ======================================================================
-       About / Overview Section (3D Tilt Profile Showcase + Domain Cards)
+       6. Experience Section (Warm Off-White "Paper" Contrast + Sticky Left Title)
        ====================================================================== -->
-  <section id="about" class="section-wrapper">
+  <section id="experience" class="section-wrapper paper-section">
     <div class="container">
-      <p class="section-subtext">Introduction</p>
-      <h2 class="section-headtext">Overview<span class="purple-dot">.</span></h2>
-      
-      <!-- About Spotlight Layout: 3D Holographic Photo Card + Bio & Highlights -->
-      <div class="about-spotlight-layout">
-        
-        <!-- 3D Holographic Profile Photo Card -->
-        <div class="about-photo-wrapper about-photo-card" data-tilt>
-          <div class="about-photo-inner">
-            <div class="about-photo-frame">
-              <img src="assets/images/sarvesh.jpg?v=2" alt="Sarvesh Wadkar — Full-Stack Developer" class="about-photo-img" loading="eager">
-              <div class="about-photo-overlay"></div>
-              
-              <!-- Floating Live Status Badge -->
-              <div class="about-status-badge">
-                <span class="status-pulse-dot"></span>
-                <span>Intern @ AutoWhat</span>
-              </div>
-
-              <!-- Tech Tag Corner Pill -->
-              <div class="about-tech-tag">SFIT '26</div>
-            </div>
-
-            <div class="about-photo-caption">
-              <div class="about-caption-name">Sarvesh Wadkar</div>
-              <div class="about-caption-role">Full-Stack Developer</div>
-              <div class="about-caption-location">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span>Mumbai, India</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bio Story & Key Accreditations -->
-        <div class="about-content-column">
-          <p class="section-desc">
-            I am a <strong>recent graduate (2026)</strong> from St. Francis Institute of Technology (SFIT), Mumbai, and currently an <strong>on-site Full Stack Developer Intern at AutoWhat</strong>. I specialize in building production systems with <strong>Next.js 15, TypeScript, Node.js and MongoDB</strong>, while deploying high-throughput AI services into real-world applications — from <strong>YOLOv8 edge tracking</strong> across 15+ RTSP cameras to <strong>Redis atomic locking</strong> eliminating race conditions across concurrent users.
+      <div class="paper-experience-layout">
+        <!-- Sticky Left Header Column -->
+        <div class="paper-sticky-left">
+          <span class="section-index paper-index">03 / EXPERIENCE</span>
+          <h2 class="section-headtext paper-headtext split-text-reveal">
+            Work &amp; <em class="serif-italic">Journey</em>
+          </h2>
+          <p class="paper-lead">
+            Shipping production enterprise software, low-latency distributed systems, and edge AI vision workers in
+            Mumbai.
           </p>
-
-          <!-- Key Highlights Grid -->
-          <div class="about-highlights-grid">
-            <div class="about-highlight-item">
-              <div class="highlight-icon purple">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-              </div>
-              <div class="highlight-text">
-                <span class="highlight-title">Education</span>
-                <span class="highlight-detail">SFIT, Mumbai (Graduating 2026)</span>
-              </div>
-            </div>
-
-            <div class="about-highlight-item">
-              <div class="highlight-icon emerald">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              </div>
-              <div class="highlight-text">
-                <span class="highlight-title">Current Role</span>
-                <span class="highlight-detail">Full Stack Intern @ AutoWhat</span>
-              </div>
-            </div>
-
-            <div class="about-highlight-item">
-              <div class="highlight-icon cyan">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              </div>
-              <div class="highlight-text">
-                <span class="highlight-title">Real-Time Core</span>
-                <span class="highlight-detail">Redis SET NX Locks &amp; &lt;100ms WebSockets</span>
-              </div>
-            </div>
-
-            <div class="about-highlight-item">
-              <div class="highlight-icon amber">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 16 12 12 8"/></svg>
-              </div>
-              <div class="highlight-text">
-                <span class="highlight-title">Edge AI Pipelines</span>
-                <span class="highlight-detail">YOLOv8 + ByteTrack on 15+ RTSP Cameras</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Action Buttons -->
-          <div class="about-actions-row">
-            <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-about-resume">
-              <span>View Full Resume (PDF)</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
-            </a>
-            <a href="#contact" class="btn-about-contact">
-              <span>Get In Touch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-          </div>
-
+          <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer" class="btn-paper-resume btn-resume-modal">
+            <span>View Full Resume</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
+          </a>
         </div>
 
-      </div>
-
-      <!-- 4 3D Tilt Cards -->
-      <div class="overview-grid">
-        
-        <!-- Card 1 -->
-        <div class="overview-card-wrapper">
-          <div class="overview-card-inner">
-            <div class="overview-card-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+        <!-- Right Vertical Timeline Entries -->
+        <div class="paper-timeline-list">
+          <!-- Entry 1: AutoWhat -->
+          <article class="paper-timeline-item scroll-reveal-item">
+            <div class="paper-item-meta">
+              <span class="paper-date">1st Sep 2026 – Present · On-Site</span>
+              <span class="paper-badge">Current</span>
             </div>
-            <h3 class="overview-card-title">Full-Stack Developer</h3>
-            <p class="overview-card-desc">Next.js 15, TypeScript, MongoDB, and FastAPI microservices for enterprise workflows.</p>
-          </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="overview-card-wrapper">
-          <div class="overview-card-inner">
-            <div class="overview-card-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <h3 class="paper-item-title">Full Stack Developer Intern</h3>
+            <div class="paper-item-org"><strong>AutoWhat</strong> · Mumbai (On-Site)</div>
+            <ul class="paper-bullets">
+              <li><strong>Aahar ERP Platform:</strong> Building an enterprise manufacturing &amp; distribution ERP using
+                Next.js 15 and MongoDB with granular RBAC, multi-warehouse stock management, and automated invoicing
+                &amp; payment flows.</li>
+              <li><strong>AI CCTV Detection System:</strong> Developed a Python/FastAPI worker reading real-time RTSP
+                streams from the building's NVR, detecting humans with YOLOv8 and tracking with ByteTrack across 15+
+                concurrent cameras.</li>
+              <li><strong>Edge Architecture:</strong> Deployed inference next to the NVR on low-resolution sub-streams,
+                with secure remote telemetry over a private NetBird WireGuard VPN instead of exposing internal camera
+                ports.</li>
+            </ul>
+            <div class="paper-chips">
+              <span>Next.js 15</span>
+              <span>TypeScript</span>
+              <span>MongoDB</span>
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>YOLOv8</span>
+              <span>ByteTrack</span>
+              <span>NetBird VPN</span>
             </div>
-            <h3 class="overview-card-title">Real-Time Systems Specialist</h3>
-            <p class="overview-card-desc">Redis SET NX atomic locking, TTL auto-expiry, and sub-100ms Socket.io WebSocket broadcasts.</p>
-          </div>
-        </div>
+          </article>
 
-        <!-- Card 3 -->
-        <div class="overview-card-wrapper">
-          <div class="overview-card-inner">
-            <div class="overview-card-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 16 12 12 8"></polygon></svg>
+          <!-- Entry 2: SFIT -->
+          <article class="paper-timeline-item scroll-reveal-item">
+            <div class="paper-item-meta">
+              <span class="paper-date">2022 – 2026</span>
             </div>
-            <h3 class="overview-card-title">Computer Vision &amp; Edge AI</h3>
-            <p class="overview-card-desc">YOLOv8, ByteTrack, RTSP sub-stream NVR processing, and secure NetBird WireGuard mesh tunnels.</p>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="overview-card-wrapper">
-          <div class="overview-card-inner">
-            <div class="overview-card-icon">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            <h3 class="paper-item-title">B.E. Electronics &amp; Telecommunication</h3>
+            <div class="paper-item-org"><strong>St. Francis Institute of Technology (SFIT)</strong> · Mumbai, India
             </div>
-            <h3 class="overview-card-title">Backend &amp; Distributed Systems</h3>
-            <p class="overview-card-desc">PostgreSQL, ACID transactions, Docker Compose containerization, and zero-downtime CI/CD.</p>
-          </div>
-        </div>
+            <ul class="paper-bullets">
+              <li>Mastered core computer science and engineering coursework: Data Structures &amp; Algorithms, Computer
+                Networks, Database Management Systems, Signal &amp; Image Processing, and Embedded Operating Systems.
+              </li>
+              <li>Designed real-time distributed software architectures and microservice concurrency pipelines applied
+                to production engineering problems.</li>
+            </ul>
+            <div class="paper-chips">
+              <span>DSA</span>
+              <span>Networking</span>
+              <span>DBMS</span>
+              <span>Signal Processing</span>
+              <span>Java</span>
+              <span>C++</span>
+            </div>
+          </article>
 
+          <!-- Entry 3: Certifications -->
+          <article class="paper-timeline-item scroll-reveal-item">
+            <div class="paper-item-meta">
+              <span class="paper-date">2020 – 2024</span>
+            </div>
+            <h3 class="paper-item-title">Engineering Certifications &amp; Academics</h3>
+            <div class="paper-item-org"><strong>Apna College &amp; Board Examinations</strong></div>
+            <ul class="paper-bullets">
+              <li><strong>Full-Stack Web Development (MERN):</strong> Certified in React.js, Node.js, Express, and
+                MongoDB platform development.</li>
+              <li><strong>Java with Data Structures &amp; Algorithms:</strong> Intensive training in algorithmic
+                complexity, graph traversal, and tree data structures.</li>
+              <li><strong>HSC (2022):</strong> Nirmala Memorial Foundation · <strong>SSC (2020):</strong> Parmanand
+                Jethanand Pancholia High School.</li>
+            </ul>
+            <div class="paper-chips">
+              <span>MERN Stack</span>
+              <span>Java DSA</span>
+              <span>HSC 2022</span>
+              <span>SSC 2020</span>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Interactive System Architecture Explorer
+       7. Interactive System Architecture Explorer
        ====================================================================== -->
   <section id="architecture" class="section-wrapper">
     <div class="container">
-      <p class="section-subtext">System Architecture</p>
-      <h2 class="section-headtext">Data Flow Inspector<span class="purple-dot">.</span></h2>
-      <p class="section-desc">
-        Click any component node below to inspect real-time distributed flows, concurrency guarantees, and production architectural trade-offs.
-      </p>
+      <div class="section-header-editorial">
+        <span class="section-index">04 / SYSTEM ARCHITECTURE</span>
+        <h2 class="section-headtext split-text-reveal">
+          Data Flow <em class="serif-italic accent-text">Inspector</em>
+        </h2>
+        <p class="section-desc">
+          Click any component node below to inspect real-time distributed flows, concurrency guarantees, and production
+          architectural trade-offs.
+        </p>
+      </div>
 
       <div class="arch-card-wrapper">
         <div class="arch-tabs-nav" role="tablist">
@@ -868,8 +1033,10 @@
         <!-- CineBook Panel -->
         <div id="arch-cinebook" class="arch-tab-content active" role="tabpanel">
           <div style="margin-bottom: 1rem;">
-            <h3 style="color: var(--text-white); font-size: 1.3rem;">Distributed Seat Reservation &amp; Atomic Locking</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">Eliminating race conditions across 100+ concurrent clients with sub-100ms sync.</p>
+            <h3 style="color: var(--text-white); font-size: 1.25rem;">Distributed Seat Reservation &amp; Atomic Locking
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Eliminating race conditions across 100+
+              concurrent clients with sub-100ms sync.</p>
           </div>
 
           <div class="arch-pipeline-visual">
@@ -878,41 +1045,37 @@
               <div class="arch-node-name">Client UI / App</div>
               <div class="arch-node-metric">Seat Select Click</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cinebook" data-node-key="gateway">
               <div class="arch-node-badge">Step 2</div>
               <div class="arch-node-name">Express API Gateway</div>
               <div class="arch-node-metric">Auth &amp; Rate Limit</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cinebook" data-node-key="redis">
               <div class="arch-node-badge">Core Lock</div>
               <div class="arch-node-name">Redis Atomic Lock</div>
               <div class="arch-node-metric">100% Collision-Free</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cinebook" data-node-key="postgres">
               <div class="arch-node-badge">Storage</div>
               <div class="arch-node-name">PostgreSQL ACID</div>
               <div class="arch-node-metric">Bookings Table</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cinebook" data-node-key="websocket">
               <div class="arch-node-badge">Broadcast</div>
               <div class="arch-node-name">Socket.io WS</div>
@@ -929,7 +1092,8 @@
             </div>
             <div class="inspector-body">
               <div class="inspector-desc">
-                Concurrent seat selection triggers a dual pathway: HTTP POST for immediate reservation attempt and persistent WebSocket connection via Socket.io for seat lock events.
+                Concurrent seat selection triggers a dual pathway: HTTP POST for immediate reservation attempt and
+                persistent WebSocket connection via Socket.io for seat lock events.
               </div>
               <pre class="inspector-code">// Client WebSocket seat listener
 socket.on("seat:locked", ({ seatId, userId, ttl }) => {
@@ -942,8 +1106,9 @@ socket.on("seat:locked", ({ seatId, userId, ttl }) => {
         <!-- AI CCTV Panel -->
         <div id="arch-cctv" class="arch-tab-content" role="tabpanel">
           <div style="margin-bottom: 1rem;">
-            <h3 style="color: var(--text-white); font-size: 1.3rem;">On-Premise RTSP Sub-stream Edge Inference</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">Scalable people detection and tracking across 15+ camera feeds with zero exposed network ports.</p>
+            <h3 style="color: var(--text-white); font-size: 1.25rem;">On-Premise RTSP Sub-stream Edge Inference</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Scalable people detection and tracking across
+              15+ camera feeds with zero exposed network ports.</p>
           </div>
 
           <div class="arch-pipeline-visual">
@@ -952,41 +1117,37 @@ socket.on("seat:locked", ({ seatId, userId, ttl }) => {
               <div class="arch-node-name">NVR (15+ Feeds)</div>
               <div class="arch-node-metric">Low-Res Substream</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cctv" data-node-key="fastapi">
               <div class="arch-node-badge">Worker</div>
               <div class="arch-node-name">FastAPI Edge Node</div>
               <div class="arch-node-metric">Async Capture Loop</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cctv" data-node-key="yolo">
               <div class="arch-node-badge">Inference</div>
               <div class="arch-node-name">YOLOv8 Detection</div>
               <div class="arch-node-metric">Conf &gt; 0.45</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cctv" data-node-key="bytetrack">
               <div class="arch-node-badge">Tracking</div>
               <div class="arch-node-name">ByteTrack Assoc.</div>
               <div class="arch-node-metric">Trajectory IDs</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="cctv" data-node-key="netbird">
               <div class="arch-node-badge">Tunnel</div>
               <div class="arch-node-name">NetBird VPN Mesh</div>
@@ -1003,7 +1164,9 @@ socket.on("seat:locked", ({ seatId, userId, ttl }) => {
             </div>
             <div class="inspector-body">
               <div class="inspector-desc">
-                Building Network Video Recorder feeds multiple H.264/H.265 RTSP streams. To prevent bandwidth saturation, inference worker requests the secondary low-resolution sub-stream (480p) instead of 4K main streams.
+                Building Network Video Recorder feeds multiple H.264/H.265 RTSP streams. To prevent bandwidth
+                saturation, inference worker requests the secondary low-resolution sub-stream (480p) instead of 4K main
+                streams.
               </div>
               <pre class="inspector-code">// RTSP Sub-stream URI configuration
 rtsp://admin:pass@192.168.1.120:554/Streaming/Channels/102
@@ -1015,51 +1178,48 @@ rtsp://admin:pass@192.168.1.120:554/Streaming/Channels/102
         <!-- Aahar ERP Panel -->
         <div id="arch-aahar" class="arch-tab-content" role="tabpanel">
           <div style="margin-bottom: 1rem;">
-            <h3 style="color: var(--text-white); font-size: 1.3rem;">Enterprise Manufacturing ERP Architecture</h3>
-            <p style="color: var(--text-secondary); font-size: 0.9rem;">Next.js 15 App Router, automated inventory state machines, role security, and invoicing pipeline.</p>
+            <h3 style="color: var(--text-white); font-size: 1.25rem;">Enterprise Manufacturing ERP Architecture</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Next.js 15 App Router, automated inventory state
+              machines, role security, and invoicing pipeline.</p>
           </div>
 
           <div class="arch-pipeline-visual">
             <div class="arch-node selected" data-arch-key="aahar" data-node-key="nextjs">
-              <div class="arch-node-badge">Client &amp; SSR</div>
+              <div class="arch-node-badge">App Router</div>
               <div class="arch-node-name">Next.js 15 App</div>
-              <div class="arch-node-metric">Server Components</div>
+              <div class="arch-node-metric">Client UI + SWR</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="aahar" data-node-key="rbac">
               <div class="arch-node-badge">Security</div>
               <div class="arch-node-name">RBAC Middleware</div>
               <div class="arch-node-metric">Role Permissions</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="aahar" data-node-key="inventory">
               <div class="arch-node-badge">Core Engine</div>
               <div class="arch-node-name">Inventory Ledger</div>
               <div class="arch-node-metric">Audit Log State</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="aahar" data-node-key="invoicing">
               <div class="arch-node-badge">Billing</div>
               <div class="arch-node-name">Invoice Pipeline</div>
               <div class="arch-node-metric">Payment Hooks</div>
             </div>
-
-            <div class="arch-arrow">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-
+            <div class="arch-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg></div>
             <div class="arch-node" data-arch-key="aahar" data-node-key="mongodb">
               <div class="arch-node-badge">Database</div>
               <div class="arch-node-name">MongoDB Cluster</div>
@@ -1072,36 +1232,146 @@ rtsp://admin:pass@192.168.1.120:554/Streaming/Channels/102
               <div class="inspector-title">
                 <span class="inspector-node-title">Next.js 15 Client &amp; App Router</span>
               </div>
-              <span class="inspector-tag">React Server Components</span>
+              <span class="inspector-tag">Client UI + SWR</span>
             </div>
             <div class="inspector-body">
               <div class="inspector-desc">
-                Server-rendered pages for ultra-fast initial loads paired with interactive React client components for dynamic order tables, real-time inventory adjustments, and responsive dashboard charts.
+                Built on the Next.js 15 App Router with interactive &quot;use client&quot; views powered by SWR data
+                fetching against Next.js API Route Handlers, protected by custom jose JWT HTTP-only cookie RBAC
+                middleware.
               </div>
-              <pre class="inspector-code">// app/inventory/page.tsx
-export default async function InventoryPage() {
-  const session = await getServerSession(authOptions);
-  const stockData = await getInventoryStock(session.orgId);
-  return &lt;InventoryClientView initialData={stockData} /&gt;;
+              <pre class="inspector-code">// app/(app)/raw-materials/page.tsx
+&quot;use client&quot;;
+import useSWR from &quot;swr&quot;;
+import { fetcher } from &quot;@/lib/format&quot;;
+
+export default function RawMaterialsPage() {
+  const { data, mutate } = useSWR(&quot;/api/raw-materials&quot;, fetcher);
+  return &lt;InventoryLedgerTable items={data?.items ?? []} onRefresh={mutate} /&gt;;
 }</pre>
             </div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ======================================================================
-       Contact Section (Form + Rotating 3D Earth)
+       9. Dual-Direction Tech Marquee
+       ====================================================================== -->
+  <section id="tech-marquee" class="marquee-section" aria-label="Technology Stack Marquee">
+    <div class="marquee-track-wrapper">
+      <div class="marquee-track marquee-left">
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="devicon-nextjs-plain"></i> Next.js 15</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-typescript-plain colored"></i> TypeScript</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-nodejs-plain colored"></i> Node.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-redis-plain colored"></i> Redis</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-socketio-original"></i> Socket.io</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-python-plain colored"></i> Python</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-fastapi-plain colored"></i> FastAPI</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-opencv-plain colored"></i> OpenCV</span><span
+            class="marquee-dot"></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><i class="devicon-nextjs-plain"></i> Next.js 15</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-typescript-plain colored"></i> TypeScript</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-nodejs-plain colored"></i> Node.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-redis-plain colored"></i> Redis</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-socketio-original"></i> Socket.io</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-python-plain colored"></i> Python</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-fastapi-plain colored"></i> FastAPI</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-opencv-plain colored"></i> OpenCV</span><span
+            class="marquee-dot"></span>
+        </div>
+      </div>
+
+      <div class="marquee-track marquee-right">
+        <div class="marquee-group">
+          <span class="marquee-item"><i class="devicon-mongodb-plain colored"></i> MongoDB</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-docker-plain colored"></i> Docker</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-react-original colored"></i> React</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-threejs-original"></i> Three.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-express-original"></i> Express.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-java-plain colored"></i> Java</span><span
+            class="marquee-dot"></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><i class="devicon-mongodb-plain colored"></i> MongoDB</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-docker-plain colored"></i> Docker</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-react-original colored"></i> React</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-threejs-original"></i> Three.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-express-original"></i> Express.js</span><span
+            class="marquee-dot"></span>
+          <span class="marquee-item"><i class="devicon-java-plain colored"></i> Java</span><span
+            class="marquee-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       10. Contact Section (Big Headline + Magnetic CTA + Form + 3D Earth)
        ====================================================================== -->
   <section id="contact" class="section-wrapper">
     <div class="container">
-      <p class="section-subtext">Get in touch</p>
-      <h2 class="section-headtext">Contact<span class="purple-dot">.</span></h2>
+      <div class="contact-editorial-hero">
+        <span class="section-index">05 / CONTACT</span>
+        <h2 class="contact-big-headline split-text-reveal">
+          Let's build something that <em class="serif-italic accent-text">scales.</em>
+        </h2>
+
+        <!-- Magnetic CTA with Orbiting Tech Icons -->
+        <div class="magnetic-orbit-stage">
+          <div class="orbit-ring" aria-hidden="true">
+            <span class="orbit-icon oi-1"><i class="devicon-nextjs-plain"></i></span>
+            <span class="orbit-icon oi-2"><i class="devicon-nodejs-plain colored"></i></span>
+            <span class="orbit-icon oi-3"><i class="devicon-redis-plain colored"></i></span>
+            <span class="orbit-icon oi-4"><i class="devicon-python-plain colored"></i></span>
+            <span class="orbit-icon oi-5"><i class="devicon-docker-plain colored"></i></span>
+            <span class="orbit-icon oi-6"><i class="devicon-typescript-plain colored"></i></span>
+          </div>
+          <a href="#contact-form" id="magnetic-cta" class="magnetic-accent-btn">
+            <span>Start a Conversation</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M7 17l9.2-9.2M17 17V7H7" />
+            </svg>
+          </a>
+        </div>
+      </div>
 
       <div class="contact-layout">
-        
         <!-- Contact Form Card -->
         <div class="contact-card-box">
           <form id="contact-form">
@@ -1111,51 +1381,60 @@ export default async function InventoryPage() {
 
             <div class="form-group">
               <label for="form-name" class="form-label">Your Name</label>
-              <input type="text" id="form-name" name="name" class="form-input" placeholder="What's your good name?" required autocomplete="name">
+              <input type="text" id="form-name" name="name" class="form-input" placeholder="What's your good name?"
+                required autocomplete="name">
             </div>
 
             <div class="form-group">
               <label for="form-email" class="form-label">Your Email</label>
-              <input type="email" id="form-email" name="email" class="form-input" placeholder="What's your email address?" required autocomplete="email">
+              <input type="email" id="form-email" name="email" class="form-input"
+                placeholder="What's your email address?" required autocomplete="email">
             </div>
 
             <div class="form-group">
               <label for="form-message" class="form-label">Your Message</label>
-              <textarea id="form-message" name="message" class="form-textarea" placeholder="What would you like to say or discuss?" required></textarea>
+              <textarea id="form-message" name="message" class="form-textarea"
+                placeholder="What would you like to say or discuss?" required></textarea>
             </div>
 
             <button type="submit" id="btn-contact-submit" class="btn-contact-send">
               <span id="btn-contact-text">Send Message</span>
-              <svg id="btn-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <svg id="btn-contact-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
             </button>
 
-            <!-- Feedback Message Display -->
             <div id="form-status" class="form-status-box" style="display:none;"></div>
           </form>
 
-          <div style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.75rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+          <div
+            style="margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 0.75rem;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
               <span>✉️ sarveshwadkar33@gmail.com</span>
-              <button class="btn-copy" data-copy="sarveshwadkar33@gmail.com" style="color: var(--accent-purple); font-family: var(--font-mono); font-size: 0.75rem;">Copy</button>
+              <button class="btn-copy" data-copy="sarveshwadkar33@gmail.com"
+                style="color: var(--accent); font-family: var(--font-mono); font-size: 0.75rem;">Copy</button>
             </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
               <span>📍 Mumbai, Maharashtra, India</span>
               <span style="color: var(--text-dim); font-size: 0.75rem;">IST (UTC+5:30)</span>
             </div>
           </div>
         </div>
 
-        <!-- 3D Earth Globe Canvas -->
-        <div class="contact-3d-earth-container">
-          <canvas id="contact-earth-canvas"></canvas>
-          
-          <!-- Interaction Hint -->
+        <!-- Portrait Card (replaces 3D Globe; hidden canvas preserved for app.js ID ref) -->
+        <div class="contact-3d-earth-container contact-photo-card">
+          <canvas id="contact-earth-canvas" aria-hidden="true"></canvas>
+          <img src="assets/images/sarvesh.jpg?v=2" alt="Sarvesh Wadkar — Full-Stack Developer"
+            class="contact-portrait-img" loading="lazy">
           <div class="contact-globe-hint">
             <span class="hint-dot"></span>
-            <span>Interactive 3D Earth · Drag to Rotate</span>
+            <span>Sarvesh Wadkar · Mumbai, India</span>
           </div>
         </div>
-
       </div>
     </div>
   </section>
@@ -1171,13 +1450,15 @@ export default async function InventoryPage() {
           <span class="window-dot dot-yellow"></span>
           <span class="window-dot dot-green"></span>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">sarvesh@sfit-mumbai:~ (zsh)</div>
-        <button class="terminal-close-btn" style="color: var(--text-secondary); font-size: 0.8rem; font-family: var(--font-mono);">[esc]</button>
+        <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-secondary);">
+          sarvesh@sfit-mumbai:~ (zsh)</div>
+        <button class="terminal-close-btn"
+          style="color: var(--text-secondary); font-size: 0.8rem; font-family: var(--font-mono);">[esc]</button>
       </div>
 
       <div class="terminal-body">
         <div style="color: var(--text-secondary); margin-bottom: 1rem;">
-          Welcome to <span style="color: var(--accent-purple); font-weight: 700;">Sarvesh Wadkar</span>'s 3D portfolio CLI.<br>
+          Welcome to <span style="color: var(--accent); font-weight: 700;">Sarvesh Wadkar</span>'s portfolio CLI.<br>
           Type a command below or click a quick tag to explore technical details.
         </div>
 
@@ -1197,7 +1478,8 @@ export default async function InventoryPage() {
 
         <div class="terminal-prompt-line">
           <span class="terminal-prompt-label">sarvesh@sfit-mumbai:~$</span>
-          <input type="text" id="terminal-cli-input" class="terminal-input" placeholder="type 'help' and press Enter..." autocomplete="off" spellcheck="false">
+          <input type="text" id="terminal-cli-input" class="terminal-input" placeholder="type 'help' and press Enter..."
+            autocomplete="off" spellcheck="false">
         </div>
       </div>
     </div>
@@ -1211,70 +1493,102 @@ export default async function InventoryPage() {
       <div class="resume-modal-header">
         <span style="font-weight: 700; color: var(--text-white); font-size: 1.1rem;">Sarvesh Wadkar — Resume</span>
         <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <a href="https://drive.google.com/file/d/1KOlCKIPTA4m3qXLN1r_ubqgrEQaBaO2d/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-copy" style="color: #ffffff; font-family: var(--font-mono); font-size: 0.8rem;" title="Open Original PDF in Google Drive">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+            rel="noopener noreferrer" class="btn-copy"
+            style="color: var(--text-white); font-family: var(--font-mono); font-size: 0.8rem;"
+            title="Open Original PDF in Google Drive">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
             <span>Open in Drive</span>
           </a>
-          <button onclick="window.print()" class="btn-copy" style="color: var(--text-white); font-family: var(--font-mono); font-size: 0.8rem;" title="Print or Save as PDF">
+          <button onclick="window.print()" class="btn-copy"
+            style="color: var(--text-white); font-family: var(--font-mono); font-size: 0.8rem;"
+            title="Print or Save as PDF">
             <span>Print</span>
           </button>
-          <button id="close-resume-modal" class="btn-copy" style="color: var(--text-secondary);" title="Close">✕</button>
+          <button id="close-resume-modal" class="btn-copy" style="color: var(--text-secondary);"
+            title="Close">✕</button>
         </div>
       </div>
 
       <div class="resume-modal-body">
-        <div style="text-align: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+        <div
+          style="text-align: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
           <h2 style="font-size: 1.75rem; color: var(--text-white); margin-bottom: 0.25rem;">Sarvesh Wadkar</h2>
-          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <div
+            style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-secondary); display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
             <span>✉️ sarveshwadkar33@gmail.com</span>
             <span>📍 Mumbai, Maharashtra</span>
             <span>🔗 github.com/Draken970</span>
           </div>
         </div>
 
-        <!-- Summary -->
         <div style="margin-bottom: 1.5rem;">
-          <h4 style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">Professional Summary</h4>
+          <h4
+            style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;">
+            Professional Summary</h4>
           <p style="font-size: 0.925rem; color: var(--text-white); line-height: 1.6;">
-            Recent graduate (2026) and on-site full-stack developer intern building production systems with Next.js, TypeScript, Node.js and MongoDB, and integrating AI services into real applications. Experienced with real-time systems, concurrent users and hardware integrations. Seeking an entry-level AI full-stack engineering role.
+            Recent graduate (2026) and on-site full-stack developer intern building production systems with Next.js,
+            TypeScript, Node.js and MongoDB, and integrating AI services into real applications. Experienced with
+            real-time systems, concurrent users and hardware integrations. Seeking an entry-level AI full-stack
+            engineering role.
           </p>
         </div>
 
-        <!-- Experience -->
         <div style="margin-bottom: 1.5rem;">
-          <h4 style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">Experience</h4>
+          <h4
+            style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;">
+            Experience</h4>
           <div style="margin-bottom: 0.75rem;">
-            <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--text-white); font-size: 0.95rem;">
+            <div
+              style="display: flex; justify-content: space-between; font-weight: 700; color: var(--text-white); font-size: 0.95rem;">
               <span>Full Stack Developer Intern (On-Site) | AutoWhat</span>
-              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #34d399;">1st Sep 2026 – Present</span>
+              <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent);">1st Sep 2026 –
+                Present</span>
             </div>
-            <ul style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; list-style-type: disc; margin-top: 0.4rem;">
-              <li>Building Aahar, a manufacturing &amp; distribution ERP (Next.js 15, MongoDB) with role-based access and automated inventory, invoicing and payment flows.</li>
-              <li>Building an AI CCTV people-detection system: a Python/FastAPI worker that reads live RTSP streams from the building’s NVR, detects people with YOLOv8 and tracks them with ByteTrack, designed to scale to 15+ cameras.</li>
-              <li>Architected for on-site production: inference runs next to the NVR on low-resolution sub-streams, with remote access over a private NetBird VPN instead of exposing the NVR to the internet.</li>
+            <ul
+              style="padding-left: 1.25rem; font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5; list-style-type: disc; margin-top: 0.4rem;">
+              <li>Building Aahar, a manufacturing &amp; distribution ERP (Next.js 15, MongoDB) with role-based access
+                and automated inventory, invoicing and payment flows.</li>
+              <li>Building an AI CCTV people-detection system: a Python/FastAPI worker that reads live RTSP streams from
+                the building’s NVR, detects people with YOLOv8 and tracks them with ByteTrack, designed to scale to 15+
+                cameras.</li>
+              <li>Architected for on-site production: inference runs next to the NVR on low-resolution sub-streams, with
+                remote access over a private NetBird VPN instead of exposing the NVR to the internet.</li>
             </ul>
           </div>
         </div>
 
-        <!-- Projects -->
         <div style="margin-bottom: 1.5rem;">
-          <h4 style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">Key Projects</h4>
+          <h4
+            style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;">
+            Key Projects</h4>
           <div style="margin-bottom: 0.75rem;">
-            <div style="font-weight: 700; color: var(--text-white); font-size: 0.95rem;">CineBook | Node.js, Socket.io, PostgreSQL, Redis (2026)</div>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);">Architected Redis SET NX atomic locking eliminating double-booking across 100+ concurrent users with sub-100ms WebSocket sync and Docker Compose containerization.</p>
+            <div style="font-weight: 700; color: var(--text-white); font-size: 0.95rem;">CineBook | Node.js, Socket.io,
+              PostgreSQL, Redis (2026)</div>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">Architected Redis SET NX atomic locking
+              eliminating double-booking across 100+ concurrent users with sub-100ms WebSocket sync and Docker Compose
+              containerization.</p>
           </div>
           <div>
-            <div style="font-weight: 700; color: var(--text-white); font-size: 0.95rem;">Verif-Ai | Python, Streamlit, HuggingFace (2026)</div>
-            <p style="font-size: 0.875rem; color: var(--text-secondary);">LLM hallucination detector checking generated answers against source text using HuggingFace cross-encoder NLI models.</p>
+            <div style="font-weight: 700; color: var(--text-white); font-size: 0.95rem;">Verif-Ai | Python, Streamlit,
+              HuggingFace (2026)</div>
+            <p style="font-size: 0.875rem; color: var(--text-secondary);">LLM hallucination detector checking generated
+              answers against source text using HuggingFace cross-encoder NLI models.</p>
           </div>
         </div>
 
-        <!-- Education -->
         <div>
-          <h4 style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent-purple); text-transform: uppercase; margin-bottom: 0.5rem;">Education &amp; Certifications</h4>
+          <h4
+            style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;">
+            Education &amp; Certifications</h4>
           <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6;">
             <div><strong>St. Francis Institute of Technology (SFIT)</strong> (Class of 2026) — Recent Graduate</div>
-            <div><strong>Nirmala Memorial Foundation</strong> (HSC 2022) | <strong>P.J. Pancholia High School</strong> (SSC 2020)</div>
+            <div><strong>Nirmala Memorial Foundation</strong> (HSC 2022) | <strong>P.J. Pancholia High School</strong>
+              (SSC 2020)</div>
             <div><strong>Certifications:</strong> Full-Stack Web Development (MERN) &amp; Java DSA — Apna College</div>
           </div>
         </div>
@@ -1289,31 +1603,100 @@ export default async function InventoryPage() {
     <div class="case-study-modal-card">
       <div class="case-study-header">
         <div style="display: flex; align-items: center; gap: 0.65rem;">
-          <span style="font-family: var(--font-mono); font-size: 0.75rem; background: rgba(145,94,255,0.2); color: #c4b5fd; padding: 0.2rem 0.55rem; border-radius: 4px; border: 1px solid rgba(145,94,255,0.3);">SYSTEM ARCHITECTURE CASE STUDY</span>
-          <h3 id="case-study-title" style="font-size: 1.15rem; color: #fff; margin: 0;">Project Deep Dive</h3>
+          <span class="case-study-pill">SYSTEM ARCHITECTURE CASE STUDY</span>
+          <h3 id="case-study-title" style="font-size: 1.15rem; color: var(--text-white); margin: 0;">Project Deep Dive
+          </h3>
         </div>
-        <button id="close-case-study-modal" class="btn-copy" style="color: var(--text-secondary); font-size: 1.1rem; padding: 0.2rem 0.5rem;" title="Close">✕</button>
+        <button id="close-case-study-modal" class="btn-copy"
+          style="color: var(--text-secondary); font-size: 1.1rem; padding: 0.2rem 0.5rem;" title="Close">✕</button>
       </div>
 
-      <div id="case-study-body" class="case-study-body">
-        <!-- Injected dynamically via JavaScript -->
+      <div id="case-study-body" class="case-study-body"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       9:16 Project Reels Modal Viewer
+       ====================================================================== -->
+  <div id="reels-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Project Video Reels">
+    <div class="reels-shell">
+      <div class="reels-phone-frame">
+        <div class="reels-top-bar">
+          <span class="reels-counter" id="reels-counter">1 / 3</span>
+          <div class="reels-top-actions">
+            <button id="reels-deep-dive-top" class="reels-pill-btn reels-pill-accent" title="Architecture Deep Dive">Deep Dive →</button>
+            <button id="reels-mute-btn" class="reels-pill-btn" title="Toggle Sound">🔇 Muted</button>
+            <button id="close-reels-modal" class="reels-pill-btn reels-close-btn" title="Close Reels">✕</button>
+          </div>
+        </div>
+
+        <div class="reels-feed" id="reels-feed">
+          <div class="reel-slide" data-project="wearby">
+            <video class="reel-video" data-src="assets/videos/wearby-reel.mp4" poster="assets/images/covers/wearby-cover.jpg"
+              playsinline muted loop preload="metadata"></video>
+            <div class="reel-play-indicator" aria-hidden="true">❚❚</div>
+            <div class="reel-overlay">
+              <span class="reel-index">01 / WEARBY</span>
+              <h3 class="reel-title">Wearby</h3>
+              <p class="reel-desc">Mobile-first boutique PWA with RBAC, WhatsApp inbox, Web Push alerts &amp; Zod APIs.</p>
+              <button class="reel-deep-dive-btn" data-project="wearby">Architecture Deep Dive →</button>
+            </div>
+          </div>
+
+          <div class="reel-slide" data-project="cinebook">
+            <video class="reel-video" data-src="assets/videos/cinebook-reel.mp4" poster="assets/images/covers/cinebook-cover.jpg"
+              playsinline muted loop preload="metadata"></video>
+            <div class="reel-play-indicator" aria-hidden="true">❚❚</div>
+            <div class="reel-overlay">
+              <span class="reel-index">02 / CINEBOOK</span>
+              <h3 class="reel-title">CineBook</h3>
+              <p class="reel-desc">Redis SET NX atomic locking across 100+ concurrent users with &lt;100ms Socket.io sync.</p>
+              <button class="reel-deep-dive-btn" data-project="cinebook">Architecture Deep Dive →</button>
+            </div>
+          </div>
+
+          <div class="reel-slide" data-project="aicctv">
+            <video class="reel-video" data-src="assets/videos/aicctv-reel.mp4" poster="assets/images/covers/aicctv-cover.jpg"
+              playsinline muted loop preload="metadata"></video>
+            <div class="reel-play-indicator" aria-hidden="true">❚❚</div>
+            <div class="reel-overlay">
+              <span class="reel-index">03 / AI CCTV WORKER</span>
+              <h3 class="reel-title">AI CCTV Edge Worker</h3>
+              <p class="reel-desc">Python/FastAPI + YOLOv8 + ByteTrack across 15+ RTSP streams over NetBird VPN.</p>
+              <button class="reel-deep-dive-btn" data-project="aicctv">Architecture Deep Dive →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Side Navigation Arrows -->
+      <div class="reels-side-nav">
+        <button id="reels-prev-btn" class="reels-nav-arrow" title="Previous Reel (↑)"
+          aria-label="Previous Reel">↑</button>
+        <button id="reels-next-btn" class="reels-nav-arrow" title="Next Reel (↓)" aria-label="Next Reel">↓</button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================
-       Footer
+       11. Minimal Footer (Live IST Clock, Socials & Back to Top)
        ====================================================================== -->
   <footer class="site-footer">
     <div class="container footer-content">
-      <div>
-        <div style="font-weight: 700; color: var(--text-white); font-size: 1rem;">Sarvesh Wadkar</div>
-        <div style="font-size: 0.8rem; color: var(--text-secondary);">Full-Stack Developer · 3D Interactive Portfolio</div>
+      <div class="footer-left">
+        <div class="footer-brand">Sarvesh Wadkar</div>
+        <div class="footer-clock">
+          <span class="status-pulse-dot"></span>
+          <span>MUMBAI, IN · <span id="ist-clock">--:--:-- IST</span></span>
+        </div>
       </div>
 
-      <div style="display: flex; align-items: center; gap: 1.5rem;">
-        <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer" style="color: var(--text-secondary); font-size: 0.85rem;">github.com/Draken970</a>
-        <a href="#hero" style="color: var(--accent-purple); font-size: 0.85rem;">Back to Top ↑</a>
+      <div class="footer-links">
+        <a href="https://github.com/Draken970" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:sarveshwadkar33@gmail.com">Email</a>
+        <a href="https://drive.google.com/file/d/1qFfu6h2u5PW1labs4fXguyec_NDWWVK8/view?usp=sharing" target="_blank"
+          rel="noopener noreferrer" class="btn-resume-modal">Resume</a>
+        <a href="#hero" class="footer-top-link">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -1323,7 +1706,13 @@ export default async function InventoryPage() {
     <source src="assets/audio/bgm.mp3" type="audio/mp3">
   </audio>
 
-  <!-- Scripts -->
+  <!-- Motion CDNs (Lenis + GSAP + ScrollTrigger) -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- App Logic -->
   <script src="js/app.js"></script>
 </body>
+
 </html>
