@@ -2946,13 +2946,42 @@ html[data-theme="light"] .theme-icon-moon { display: none; }
 .resume-modal-header,
 .case-study-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem 1.35rem;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
   background: var(--modal-header-bg);
   border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.case-study-header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.case-study-pill {
+  white-space: nowrap;
+}
+
+.case-study-modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-white);
+  margin: 0;
+}
+
+.case-study-close-btn {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  padding: 0.35rem 0.65rem;
 }
 
 .window-dots {
@@ -2986,7 +3015,11 @@ html[data-theme="light"] .theme-icon-moon { display: none; }
 .resume-modal-body,
 .case-study-body {
   padding: 1.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   font-size: 0.9rem;
 }
 

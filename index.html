@@ -1599,19 +1599,19 @@ export default function RawMaterialsPage() {
   <!-- ======================================================================
        Architecture Case Study Modal
        ====================================================================== -->
-  <div id="case-study-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Architecture Case Study">
+  <div id="case-study-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Architecture Case Study"
+    data-lenis-prevent>
     <div class="case-study-modal-card">
       <div class="case-study-header">
-        <div style="display: flex; align-items: center; gap: 0.65rem;">
+        <div class="case-study-header-meta">
           <span class="case-study-pill">SYSTEM ARCHITECTURE CASE STUDY</span>
-          <h3 id="case-study-title" style="font-size: 1.15rem; color: var(--text-white); margin: 0;">Project Deep Dive
-          </h3>
+          <h3 id="case-study-title" class="case-study-modal-title">Project Deep Dive</h3>
         </div>
-        <button id="close-case-study-modal" class="btn-copy"
-          style="color: var(--text-secondary); font-size: 1.1rem; padding: 0.2rem 0.5rem;" title="Close">✕</button>
+        <button id="close-case-study-modal" class="btn-copy case-study-close-btn" title="Close"
+          aria-label="Close modal">✕</button>
       </div>
 
-      <div id="case-study-body" class="case-study-body"></div>
+      <div id="case-study-body" class="case-study-body" data-lenis-prevent></div>
     </div>
   </div>
 
