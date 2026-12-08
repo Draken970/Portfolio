@@ -1675,6 +1675,39 @@ function initCaseStudyModal() {
   if (!modal || !titleEl || !bodyEl) return;
 
   const studies = {
+    wearby: {
+      title: 'Wearby — Mobile-First Boutique PWA & Commerce Engine',
+      content: `
+        <div class="case-study-metric-banner">
+          🚀 <strong>Impact Summary:</strong> Mobile-first PWA with 3-role RBAC (shopper, owner, admin) · Size-wise stock &amp; one-tap sales · WhatsApp enquiry inbox with Web Push alerts · Audited &amp; Zod-validated APIs.
+        </div>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. The Core Engineering Challenge</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Independent clothing boutiques struggle with fragmented workflows: customers browse on WhatsApp or Instagram DMs asking repetitive size/price questions, while shop owners track size-wise inventory and daily margins in paper notebooks or spreadsheets without mobile-first tooling.
+        </p>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. 3-Role RBAC, Size-Wise Stock &amp; WhatsApp Inbox</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Built on Next.js, TypeScript, and MongoDB with strict Zod request validation and response field whitelisting so sensitive owner profit margins are never leaked to shopper payloads:
+        </p>
+        <pre style="background:#0a0a0a; border:1px solid var(--border-subtle); padding:1rem; border-radius:6px; font-family:var(--font-mono); font-size:0.8rem; color:#a78bfa; overflow-x:auto;">
+// Zod schema + atomic size-wise stock decrement on one-tap sale
+const SaleSchema = z.object({ productId: z.string(), size: z.enum(["S","M","L","XL"]), qty: z.number().int().positive() });
+const updated = await Product.findOneAndUpdate(
+  { _id: productId, ownerId: session.user.id, [\`sizes.\${size}\`]: { $gte: qty } },
+  { $inc: { [\`sizes.\${size}\`]: -qty } },
+  { new: true }
+);</pre>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. Real-Time Alerts &amp; Security Hardening</h4>
+        <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
+          <li><strong>Web Push Enquiry Alerts:</strong> Shopper enquiries route into a structured WhatsApp-ready inbox and trigger instant PWA Web Push notifications to the boutique owner.</li>
+          <li><strong>Security Audit &amp; Rate Limiting:</strong> Patched unauthenticated routes uncovered during a self-run security audit, added ownership guards on every mutation, and applied distributed rate limiting.</li>
+          <li><strong>Media &amp; Auth Pipeline:</strong> NextAuth session handling paired with Cloudinary responsive garment image transformations.</li>
+        </ul>
+      `
+    },
     cinebook: {
       title: 'CineBook — High-Concurrency Ticket Reservation Engine',
       content: `
@@ -1704,15 +1737,15 @@ io.emit('seat:locked', { seatId, userId });</pre>
         <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
           <li><strong>Auto-Expiring TTL (30s):</strong> Prevents orphaned locks if a user abruptly drops connection or closes their browser before checkout.</li>
           <li><strong>Optimistic Concurrency at DB:</strong> PostgreSQL enforces a unique constraint on <code>(showing_id, seat_id)</code> as a final hard transactional safety net.</li>
-          <li><strong>Containerization:</strong> Orchestrated with Docker Compose for seamless isolated deployments of Fastify, PostgreSQL, and Redis.</li>
+          <li><strong>Containerization:</strong> Orchestrated with Docker Compose for seamless isolated deployments of Node.js, PostgreSQL, and Redis.</li>
         </ul>
       `
     },
     aicctv: {
-      title: 'AI CCTV Edge Worker — Sub-Stream YOLOv8 & ByteTrack Pipeline',
+      title: 'AI CCTV Edge Worker — Live Production YOLOv8 & ByteTrack Pipeline',
       content: `
         <div class="case-study-metric-banner">
-          🚀 <strong>Impact Summary:</strong> 54 FPS edge throughput · 18.4ms per-frame inference · 78.4% bandwidth reduction · Zero open router inbound ports via NetBird WireGuard mesh.
+          🚀 <strong>Live in Production:</strong> 54 FPS edge throughput · 18.4ms per-frame inference · 78.4% bandwidth reduction · Running on-site across 15+ feeds over NetBird WireGuard mesh with zero open inbound ports.
         </div>
 
         <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. The Core Engineering Challenge</h4>
@@ -1722,11 +1755,11 @@ io.emit('seat:locked', { seatId, userId });</pre>
 
         <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. Dual-Stream RTSP Ingestion Architecture</h4>
         <p style="color:var(--text-secondary); font-size:0.9rem;">
-          Engineered an on-site edge worker using Python and FastAPI directly colocated with the building's NVR. The pipeline splits video duties:
+          Deployed on-site alongside the physical NVR using Python and FastAPI. The pipeline splits video duties so archival quality never competes with real-time AI inference:
         </p>
         <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
           <li><strong>Primary 4K Stream:</strong> Recorded continuously to local hard disks inside the NVR without processing overhead.</li>
-          <li><strong>Sub-stream (480p / D1 @ 1.2 Mbps):</strong> Ingested into OpenCV/FFmpeg frames, processed through FP16 YOLOv8n object detection at 54 FPS.</li>
+          <li><strong>Sub-stream (480p / D1 @ 1.2 Mbps):</strong> Ingested into OpenCV/FFmpeg frames, processed through FP16 YOLOv8n object detection at 54 FPS (18.4ms per frame).</li>
         </ul>
 
         <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. Identity Persistence &amp; Zero-Trust Networking</h4>
@@ -1737,20 +1770,20 @@ io.emit('seat:locked', { seatId, userId });</pre>
       `
     },
     aahar: {
-      title: 'Aahar ERP — Next.js 15 Multi-Tenant Distribution Platform',
+      title: 'Aahar ERP — Live Production Manufacturing & Distribution Platform',
       content: `
         <div class="case-study-metric-banner">
-          🚀 <strong>Impact Summary:</strong> 99.9% production reliability · Order dispatch time reduced from 4 hours to 12 minutes · Multi-tenant RBAC with automated double-entry ledger.
+          🚀 <strong>Live in Production:</strong> 99.9% production reliability · Order dispatch time reduced from 4 hours to 12 minutes · Multi-warehouse RBAC with automated invoicing.
         </div>
 
         <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. The Core Engineering Challenge</h4>
         <p style="color:var(--text-secondary); font-size:0.9rem;">
-          Managing high-volume food and agricultural manufacturing across disparate warehouses resulted in inventory sync drift, accidental negative stock allocations, and sluggish manual reconciliation.
+          Actively managing real-world food and agricultural manufacturing across disparate warehouses previously suffered from inventory sync drift, accidental negative stock allocations, and sluggish manual invoice reconciliation.
         </p>
 
-        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. Atomic Stock Decrement &amp; Next.js 15 Server Actions</h4>
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. Next.js 15 App Router, SWR &amp; Atomic MongoDB Guards</h4>
         <p style="color:var(--text-secondary); font-size:0.9rem;">
-          Utilized Next.js 15 Server Actions with direct MongoDB atomic update operators to enforce strict non-negative inventory balances:
+          Interactive <code>"use client"</code> dashboards powered by SWR data fetching against Next.js API Route Handlers, protected by custom <code>jose</code> JWT HTTP-only cookie RBAC middleware and atomic MongoDB inventory updates:
         </p>
         <pre style="background:#0a0a0a; border:1px solid var(--border-subtle); padding:1rem; border-radius:6px; font-family:var(--font-mono); font-size:0.8rem; color:#a78bfa; overflow-x:auto;">
 // Atomic decrement guarded by available stock condition
@@ -1762,52 +1795,70 @@ if (result.matchedCount === 0) {
   throw new Error('Insufficient inventory available for requested quantity');
 }</pre>
 
-        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. Architecture Highlights</h4>
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. Production Architecture Highlights</h4>
         <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
-          <li><strong>Role-Based Access Control (RBAC):</strong> Granular permissions separating Admins, Dispatch Drivers, and Sales Reps.</li>
-          <li><strong>Automated PDF Invoicing:</strong> Invoices and delivery manifests generated synchronously upon order confirmation.</li>
+          <li><strong>Custom JWT RBAC Middleware:</strong> HTTP-only <code>jose</code> token verification isolating Admins, Managers, Dispatch Drivers, and Sales Reps across warehouse operations.</li>
+          <li><strong>Automated PDF Invoicing:</strong> Invoices and delivery manifests generated synchronously upon order confirmation with double-entry ledger updates.</li>
         </ul>
       `
-        },
-        verifai: {
-          title: 'Verif-Ai — LLM Hallucination Detection Engine',
-          content: `
+    },
+    verifai: {
+      title: 'Verif-Ai — LLM Hallucination Detection Engine',
+      content: `
         <div class="case-study-metric-banner">
-          🚀 <strong>Impact Summary:</strong> Cross-examines LLM outputs against ground-truth source documents using HuggingFace Cross-Encoder NLI models.
+          🚀 <strong>Impact Summary:</strong> Claim-level NLI verification · Cross-examines LLM outputs against ground-truth source documents using HuggingFace Cross-Encoder models.
         </div>
-        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Verification Pipeline</h4>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. The Core Engineering Challenge</h4>
         <p style="color:var(--text-secondary); font-size:0.9rem;">
-          Splits generated answers into atomic claims and scores entailment vs. contradiction against retrieved reference passages via Streamlit and HuggingFace Transformers.
+          Large Language Models frequently produce fluent but factually ungrounded claims when summarizing or answering questions over private documents, making single-score similarity checks insufficient to catch subtle contradictions.
         </p>
-      `
-        },
-        wanderlust: {
-          title: 'WanderLust — Full-Stack Property Rental Platform',
-          content: `
-        <div class="case-study-metric-banner">
-          🚀 <strong>Impact Summary:</strong> MVC Node.js/Express &amp; MongoDB platform with RESTful CRUD APIs, validation tests, and automated GitHub CI zero-downtime releases.
-        </div>
-        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Architecture &amp; CI/CD</h4>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. Atomic Claim Decomposition &amp; Cross-Encoder NLI</h4>
         <p style="color:var(--text-secondary); font-size:0.9rem;">
-          Structured MVC backend with schema validation, user review workflows, and automated GitHub Actions deployment checks targeting Render.
+          Decomposes generated responses into individual verifiable statements and pairs each claim with retrieved ground-truth passages for Natural Language Inference scoring:
         </p>
-      `
-        },
-        wearby: {
-          title: 'Wearby — Mobile-First Boutique PWA & Commerce Engine',
-          content: `
-        <div class="case-study-metric-banner">
-          🚀 <strong>Impact Summary:</strong> Mobile-first PWA with 3-role RBAC (shopper, owner, admin), size-wise stock, one-tap sales with private profit tracking, and WhatsApp enquiry inbox with Web Push alerts.
-        </div>
-        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. Security &amp; Data Architecture</h4>
+        <pre style="background:#0a0a0a; border:1px solid var(--border-subtle); padding:1rem; border-radius:6px; font-family:var(--font-mono); font-size:0.8rem; color:#a78bfa; overflow-x:auto;">
+from sentence_transformers import CrossEncoder
+nli = CrossEncoder("cross-encoder/nli-deberta-v3-base")
+scores = nli.predict([(source_passage, atomic_claim)])
+# Classifies each claim as Entailment, Neutral, or Contradiction</pre>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. Key Capabilities</h4>
         <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
-          <li><strong>Zod-Validated APIs &amp; Ownership Checks:</strong> Enforced strict request schemas and response whitelists across all MongoDB endpoints.</li>
-          <li><strong>Security Audit &amp; Rate Limiting:</strong> Patched unauthenticated routes discovered during a self-run security audit and added a distributed rate limiter.</li>
-          <li><strong>Media &amp; Auth:</strong> NextAuth session management paired with Cloudinary image optimization.</li>
+          <li><strong>Sentence-Level Attribution:</strong> Highlights unsupported or contradicted sentences directly in the Streamlit inspection UI.</li>
+          <li><strong>Ground-Truth Guardrails:</strong> Separates verifiable facts from unsubstantiated extrapolations before answers reach end users.</li>
         </ul>
       `
-        }
-      };
+    },
+    wanderlust: {
+      title: 'WanderLust — Full-Stack Property Rental Platform',
+      content: `
+        <div class="case-study-metric-banner">
+          🚀 <strong>Impact Summary:</strong> Structured MVC Node.js/Express &amp; MongoDB platform · RESTful CRUD APIs · Schema validation tests · Automated GitHub Actions CI zero-downtime releases.
+        </div>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">1. The Core Engineering Challenge</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Building a maintainable multi-resource rental marketplace requires clean separation between routing, validation, persistence, and automated checks so schema regressions never reach production.
+        </p>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">2. MVC Architecture &amp; Validation Pipeline</h4>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">
+          Organized around Express controllers, Mongoose models with cascading review cleanup, and middleware-enforced schema validation on every listing and review mutation:
+        </p>
+        <pre style="background:#0a0a0a; border:1px solid var(--border-subtle); padding:1rem; border-radius:6px; font-family:var(--font-mono); font-size:0.8rem; color:#a78bfa; overflow-x:auto;">
+// Express route with Joi/schema validation + async error wrapper
+router.post("/listings", isLoggedIn, validateListing, wrapAsync(listingsController.create));</pre>
+
+        <h4 style="color:#fff; font-size:1.05rem; margin:1.5rem 0 0.5rem;">3. CI/CD &amp; Deployment</h4>
+        <ul style="color:var(--text-secondary); font-size:0.875rem; line-height:1.6; list-style-type:disc; padding-left:1.25rem;">
+          <li><strong>Automated GitHub CI:</strong> Runs validation and route checks on every push prior to deployment.</li>
+          <li><strong>Zero-Downtime Releases:</strong> Continuous deployment pipeline targeting cloud hosting with environment-isolated MongoDB Atlas storage.</li>
+        </ul>
+      `
+    }
+  };
 
       function openStudy(key) {
         const data = studies[key];
