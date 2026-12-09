@@ -1106,24 +1106,44 @@ function initProjectFiltering() {
   if (prevBtn) prevBtn.addEventListener('click', () => goToCard(currentIndex - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => goToCard(currentIndex + 1));
 
-  // Touch & Mouse Swipe Gestures
+  // Touch, Mouse Drag & Trackpad Wheel Swipe Gestures
+  const deckStage = viewport.closest('.projects-deck-stage') || viewport;
   let startX = 0;
+  let startY = 0;
   let deltaX = 0;
   let isSwiping = false;
   let didSwipe = false;
+  let swipeAxis = null; // 'x' | 'y' | null
 
-  function startSwipe(clientX, target) {
-    if (target.closest('button, a')) return;
+  function startSwipe(clientX, clientY, target) {
+    if (target.closest('button, a, input, textarea')) return;
     isSwiping = true;
     didSwipe = false;
+    swipeAxis = null;
     startX = clientX;
+    startY = clientY;
     deltaX = 0;
-    viewport.classList.add('is-dragging');
   }
 
-  function moveSwipe(clientX) {
+  function moveSwipe(clientX, clientY, nativeEvent) {
     if (!isSwiping) return;
-    deltaX = clientX - startX;
+    const dx = clientX - startX;
+    const dy = clientY - startY;
+
+    if (!swipeAxis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      swipeAxis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (swipeAxis === 'y') {
+        isSwiping = false;
+        viewport.classList.remove('is-dragging');
+        goToCard(currentIndex);
+        return;
+      }
+      viewport.classList.add('is-dragging');
+    }
+
+    if (swipeAxis !== 'x') return;
+    if (nativeEvent && nativeEvent.cancelable) nativeEvent.preventDefault();
+    deltaX = dx;
     if (Math.abs(deltaX) > 10) didSwipe = true;
     const baseOffset = -currentIndex * getSlideStep();
     track.style.transform = `translateX(${baseOffset + deltaX}px)`;
@@ -1132,29 +1152,59 @@ function initProjectFiltering() {
   function endSwipe() {
     if (!isSwiping) return;
     isSwiping = false;
+    swipeAxis = null;
     viewport.classList.remove('is-dragging');
 
-    if (deltaX < -55 && currentIndex < activeCards.length - 1) {
+    if (deltaX < -45 && currentIndex < activeCards.length - 1) {
       goToCard(currentIndex + 1);
-    } else if (deltaX > 55 && currentIndex > 0) {
+    } else if (deltaX > 45 && currentIndex > 0) {
       goToCard(currentIndex - 1);
     } else {
       goToCard(currentIndex);
     }
     deltaX = 0;
+    if (didSwipe) {
+      setTimeout(() => { didSwipe = false; }, 60);
+    }
   }
 
-  viewport.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.target);
-  }, { passive: true });
-  viewport.addEventListener('touchmove', (e) => {
-    if (isSwiping && e.touches.length === 1) moveSwipe(e.touches[0].clientX);
-  }, { passive: true });
-  viewport.addEventListener('touchend', endSwipe);
+  // Prevent native image/link ghost-dragging inside the deck
+  deckStage.addEventListener('dragstart', (e) => e.preventDefault());
 
-  viewport.addEventListener('mousedown', (e) => startSwipe(e.clientX, e.target));
-  window.addEventListener('mousemove', (e) => moveSwipe(e.clientX));
+  deckStage.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) startSwipe(e.touches[0].clientX, e.touches[0].clientY, e.target);
+  }, { passive: true });
+  deckStage.addEventListener('touchmove', (e) => {
+    if (isSwiping && e.touches.length === 1) moveSwipe(e.touches[0].clientX, e.touches[0].clientY, e);
+  }, { passive: false });
+  deckStage.addEventListener('touchend', endSwipe);
+  deckStage.addEventListener('touchcancel', endSwipe);
+
+  deckStage.addEventListener('mousedown', (e) => {
+    if (e.button === 0) startSwipe(e.clientX, e.clientY, e.target);
+  });
+  window.addEventListener('mousemove', (e) => moveSwipe(e.clientX, e.clientY, e));
   window.addEventListener('mouseup', endSwipe);
+
+  // Trackpad two-finger horizontal swipe (wheel deltaX)
+  let wheelAccum = 0;
+  let wheelLockUntil = 0;
+  deckStage.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 3) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now < wheelLockUntil) return;
+    wheelAccum += e.deltaX;
+    if (Math.abs(wheelAccum) >= 42) {
+      if (wheelAccum > 0 && currentIndex < activeCards.length - 1) {
+        goToCard(currentIndex + 1);
+      } else if (wheelAccum < 0 && currentIndex > 0) {
+        goToCard(currentIndex - 1);
+      }
+      wheelAccum = 0;
+      wheelLockUntil = now + 420;
+    }
+  }, { passive: false });
 
   viewport.addEventListener('click', (e) => {
     if (didSwipe) {
